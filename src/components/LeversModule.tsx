@@ -1,3 +1,4 @@
+import { ModuleDoneFooter } from './ModuleDoneFooter';
 import { useId, useMemo, useState } from 'react';
 import type { LeversModuleData } from '../types/digest';
 import {
@@ -90,15 +91,6 @@ export function LeversModule({
             {data.title}
           </h2>
         </div>
-        <button
-          type="button"
-          className={`module-status-btn ${isDone ? 'module-status-btn--done' : ''}`}
-          aria-pressed={isDone}
-          onClick={onToggleDone}
-        >
-          <span aria-hidden="true">{isDone ? '✓' : '○'}</span>
-          <span>{isDone ? 'Explored' : 'Mark explored'}</span>
-        </button>
       </div>
 
       <div className="surface-card">
@@ -376,6 +368,12 @@ export function LeversModule({
           </div>
         </div>
       </div>
+      <ModuleDoneFooter
+        isDone={isDone}
+        idleLabel="Mark explored"
+        doneLabel="Explored"
+        onToggle={onToggleDone}
+      />
     </section>
   );
 }

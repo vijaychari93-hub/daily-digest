@@ -1,3 +1,4 @@
+import { ModuleDoneFooter } from './ModuleDoneFooter';
 import { useId, useState } from 'react';
 import type { PredictionItem } from '../types/digest';
 import type { PredictionCommit } from '../lib/storage';
@@ -209,6 +210,12 @@ export function PredictionModule({
           );
         })}
       </div>
+      <ModuleDoneFooter
+        isDone={isDone}
+        idleLabel=""
+        doneLabel="All locked in"
+        hint="Lock in every prediction to finish this section"
+      />
     </section>
   );
 }

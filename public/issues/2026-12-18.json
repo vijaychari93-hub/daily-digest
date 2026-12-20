@@ -5,11 +5,34 @@
   "slug": "mechanical-watch-escapements-4hz-isochronism",
   "title": "Why Mechanical Watches Tick at 4 Hz: Isochronism vs. Power Reserve",
   "subtitle": "Inside the tiny spring-mass oscillator where faster ticks resist wrist shocks yet ruthlessly drain a coiled ribbon of steel.",
+  "briefing": {
+    "hook": "Inside a mechanical watch, a tiny wheel swings back and forth about four times a second, and that swing is the clock. Make it tick faster and the watch handles bumps better but drains its spring sooner. Today you'll tune that trade-off yourself.",
+    "whyItMatters": "It's a clear example of how every design is a trade-off, even in a tiny watch.",
+    "keyTerms": [
+      {
+        "term": "Balance wheel",
+        "plain": "The small wheel that swings back and forth to keep time."
+      },
+      {
+        "term": "Mainspring",
+        "plain": "The coiled spring that stores the energy driving the watch."
+      },
+      {
+        "term": "Power reserve",
+        "plain": "How long the watch runs after you fully wind it."
+      }
+    ]
+  },
   "estimatedMinutes": 7,
   "rotation": {
     "tier": "wildcard",
     "primaryCluster": "outside-orbit",
-    "tags": ["horology", "oscillators", "friction", "energy-budgets"]
+    "tags": [
+      "horology",
+      "oscillators",
+      "friction",
+      "energy-budgets"
+    ]
   },
   "levers": {
     "title": "Mechanical Oscillator Budget",
@@ -108,7 +131,10 @@
         "min": 0.4,
         "max": 12.0,
         "decimals": 1,
-        "idealRange": [0.4, 3.5],
+        "idealRange": [
+          0.4,
+          3.5
+        ],
         "baseValue": 9.2,
         "weights": {
           "beatFrequency": -3.2,
@@ -125,7 +151,10 @@
         "min": 24,
         "max": 86,
         "decimals": 0,
-        "idealRange": [48, 76],
+        "idealRange": [
+          48,
+          76
+        ],
         "baseValue": 78,
         "weights": {
           "beatFrequency": -32,
@@ -142,7 +171,10 @@
         "min": 30,
         "max": 98,
         "decimals": 0,
-        "idealRange": [72, 96],
+        "idealRange": [
+          72,
+          96
+        ],
         "baseValue": 38,
         "weights": {
           "beatFrequency": 32,

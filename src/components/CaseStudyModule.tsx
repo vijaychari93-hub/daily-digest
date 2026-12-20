@@ -1,3 +1,4 @@
+import { ModuleDoneFooter } from './ModuleDoneFooter';
 import { useId } from 'react';
 import type { CaseStudyModuleData } from '../types/digest';
 
@@ -19,15 +20,6 @@ export function CaseStudyModule({ data, isDone, onToggleDone }: CaseStudyModuleP
             {data.title}
           </h2>
         </div>
-        <button
-          type="button"
-          className={`module-status-btn ${isDone ? 'module-status-btn--done' : ''}`}
-          aria-pressed={isDone}
-          onClick={onToggleDone}
-        >
-          <span aria-hidden="true">{isDone ? '✓' : '○'}</span>
-          <span>{isDone ? 'Read' : 'Mark read'}</span>
-        </button>
       </div>
 
       <div className="surface-card">
@@ -76,6 +68,7 @@ export function CaseStudyModule({ data, isDone, onToggleDone }: CaseStudyModuleP
           <strong>Key Lens:</strong> {data.takeaway}
         </p>
       </div>
+      <ModuleDoneFooter isDone={isDone} idleLabel="Mark read" doneLabel="Read" onToggle={onToggleDone} />
     </section>
   );
 }

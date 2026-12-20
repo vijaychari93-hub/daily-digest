@@ -5,11 +5,34 @@
   "slug": "bicarbonate-buffering-soft-water-pourover",
   "title": "Bicarbonate Buffering & Perceived Acidity in Soft-Water Pour-Over",
   "subtitle": "Why two brews with identical extraction yields can taste either razor-sharp or chalky-flat depending on 25 ppm of alkalinity.",
+  "briefing": {
+    "hook": "Ever had a coffee that tasted sharp and zingy one day, then flat and dull the next, even though you brewed it the same way? Often the cause isn't the beans. It's your water. Today you'll learn how a few minerals dissolved in tap water decide whether coffee tastes bright or chalky.",
+    "whyItMatters": "Once you see this, you can fix a dull cup by changing the water, not the beans.",
+    "keyTerms": [
+      {
+        "term": "Extraction",
+        "plain": "How much flavour the hot water pulls out of the coffee grounds."
+      },
+      {
+        "term": "Alkalinity",
+        "plain": "Water's built-in ability to neutralise acid, like an antacid for your cup."
+      },
+      {
+        "term": "ppm",
+        "plain": "Parts per million, a way of counting how much mineral is in the water."
+      }
+    ]
+  },
   "estimatedMinutes": 7,
   "rotation": {
     "tier": "anchor",
     "primaryCluster": "coffee-extraction",
-    "tags": ["water-chemistry", "alkalinity", "pour-over", "extraction"]
+    "tags": [
+      "water-chemistry",
+      "alkalinity",
+      "pour-over",
+      "extraction"
+    ]
   },
   "levers": {
     "title": "Pour-Over Chemistry & Extraction Bench",
@@ -108,7 +131,10 @@
         "min": 14,
         "max": 25,
         "decimals": 1,
-        "idealRange": [19.5, 21.5],
+        "idealRange": [
+          19.5,
+          21.5
+        ],
         "baseValue": 21.6,
         "weights": {
           "grindSize": -5.4,
@@ -125,7 +151,10 @@
         "min": 1,
         "max": 10,
         "decimals": 1,
-        "idealRange": [5.5, 7.5],
+        "idealRange": [
+          5.5,
+          7.5
+        ],
         "baseValue": 8.4,
         "weights": {
           "alkalinity": -5.6,
@@ -142,7 +171,10 @@
         "min": 20,
         "max": 100,
         "decimals": 0,
-        "idealRange": [74, 92],
+        "idealRange": [
+          74,
+          92
+        ],
         "baseValue": 74,
         "weights": {
           "alkalinity": -24,

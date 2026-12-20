@@ -148,6 +148,12 @@ export interface WordOfTheDayData {
   thematicTieIn?: string;
 }
 
+export interface IssueBriefing {
+  hook: string;
+  whyItMatters: string;
+  keyTerms: { term: string; plain: string }[];
+}
+
 export interface DailyIssue {
   schemaVersion: '1.0';
   date: string; // YYYY-MM-DD (Australia/Sydney issue date)
@@ -155,6 +161,7 @@ export interface DailyIssue {
   slug: string;
   title: string;
   subtitle: string;
+  briefing: IssueBriefing;
   estimatedMinutes: number;
   rotation: {
     tier: RotationTier;

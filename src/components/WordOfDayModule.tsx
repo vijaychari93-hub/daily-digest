@@ -1,3 +1,4 @@
+import { ModuleDoneFooter } from './ModuleDoneFooter';
 import { useId } from 'react';
 import type { WordOfTheDayData } from '../types/digest';
 
@@ -29,15 +30,6 @@ export function WordOfDayModule({ data, isDone, onToggleDone }: WordOfDayModuleP
             Precision Vocabulary
           </h2>
         </div>
-        <button
-          type="button"
-          className={`module-status-btn ${isDone ? 'module-status-btn--done' : ''}`}
-          aria-pressed={isDone}
-          onClick={onToggleDone}
-        >
-          <span aria-hidden="true">{isDone ? '✓' : '○'}</span>
-          <span>{isDone ? 'Logged' : 'Mark learned'}</span>
-        </button>
       </div>
 
       <article className="wotd-plate">
@@ -86,6 +78,7 @@ export function WordOfDayModule({ data, isDone, onToggleDone }: WordOfDayModuleP
           </p>
         ) : null}
       </article>
+      <ModuleDoneFooter isDone={isDone} idleLabel="Mark learned" doneLabel="Learned" onToggle={onToggleDone} />
     </section>
   );
 }

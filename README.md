@@ -74,3 +74,6 @@ You can also paste raw JSON directly inside the web app via **Preferences → Pr
    git push origin main
    ```
 Both options trigger `ci-deploy.yml` and restore the live site within ~60 seconds.
+
+## Payload note: `briefing` (required)
+Every issue must include `briefing: { hook, whyItMatters, keyTerms[2-4] }` — a plain-English warm-up (no jargon, ≤65-word hook) shown before the modules. Include this in the 5:00 AM Gemini Task prompt.

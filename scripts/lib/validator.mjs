@@ -75,7 +75,10 @@ export const SCANNABILITY_CAPS = {
   wordRegister: 28,
   wordExample: 32,
   wordTieIn: 32,
-  totalIssueWords: 680,
+  briefingHook: 65,
+  briefingWhy: 30,
+  briefingTerm: 20,
+  totalIssueWords: 780,
 };
 
 export function countWords(text) {
@@ -272,6 +275,11 @@ export function validateIssue(issue, options = {}) {
 
   checkCap('title', issue.title, SCANNABILITY_CAPS.title);
   checkCap('subtitle', issue.subtitle, SCANNABILITY_CAPS.subtitle);
+  checkCap('briefing.hook', issue.briefing?.hook, SCANNABILITY_CAPS.briefingHook);
+  checkCap('briefing.whyItMatters', issue.briefing?.whyItMatters, SCANNABILITY_CAPS.briefingWhy);
+  (issue.briefing?.keyTerms ?? []).forEach((k, i) =>
+    checkCap(`briefing.keyTerms[${i}].plain`, k.plain, SCANNABILITY_CAPS.briefingTerm),
+  );
   checkCap('levers.prompt', issue.levers?.prompt, SCANNABILITY_CAPS.leversPrompt);
   checkCap('caseStudy.context', issue.caseStudy?.context, SCANNABILITY_CAPS.caseStudyContext);
   checkCap(
@@ -327,6 +335,9 @@ export function validateIssue(issue, options = {}) {
   const proseBuckets = [
     issue.title,
     issue.subtitle,
+    issue.briefing?.hook,
+    issue.briefing?.whyItMatters,
+    ...(issue.briefing?.keyTerms ?? []).map((k) => `${k.term} ${k.plain}`),
     issue.levers?.prompt,
     ...(issue.levers?.controls ?? []).map((c) => c.effectSummary),
     ...(issue.levers?.regimes ?? []).map((r) => `${r.insight} ${r.cue}`),

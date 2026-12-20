@@ -5,12 +5,35 @@
   "slug": "load-paths-kigumi-joinery-and-achilles-tendons",
   "title": "Tension Without Nails: Load Paths in Kigumi Timber & Achilles Tendons",
   "subtitle": "How centuries-old Japanese joinery and human elastic tendons both survive violent shock by trading rigidity for controlled compliance.",
+  "briefing": {
+    "hook": "Old Japanese carpenters built whole temples without nails, and your Achilles tendon lets you sprint and land jumps without snapping. They solve the same problem: take a sudden hit without breaking. Today you'll compare a wooden joint and a tendon to see the shared trick.",
+    "whyItMatters": "It explains why a little give makes things stronger, in buildings and in your own body.",
+    "keyTerms": [
+      {
+        "term": "Kigumi",
+        "plain": "Japanese joinery where carved wooden pieces lock together without nails."
+      },
+      {
+        "term": "Compliance",
+        "plain": "How much something flexes under load. High compliance means springy."
+      },
+      {
+        "term": "Load path",
+        "plain": "The route a force takes through a structure."
+      }
+    ]
+  },
   "estimatedMinutes": 8,
   "rotation": {
     "tier": "bridge",
     "primaryCluster": "strength-mobility",
     "secondaryCluster": "japanese-architecture",
-    "tags": ["biomechanics", "kigumi", "elastic-recoil", "damping"]
+    "tags": [
+      "biomechanics",
+      "kigumi",
+      "elastic-recoil",
+      "damping"
+    ]
   },
   "levers": {
     "title": "Compliant Load-Path Simulator",
@@ -109,7 +132,10 @@
         "min": 15,
         "max": 92,
         "decimals": 0,
-        "idealRange": [62, 85],
+        "idealRange": [
+          62,
+          85
+        ],
         "baseValue": 26,
         "weights": {
           "stiffness": 24,
@@ -126,7 +152,10 @@
         "min": 8,
         "max": 85,
         "decimals": 1,
-        "idealRange": [18, 42],
+        "idealRange": [
+          18,
+          42
+        ],
         "baseValue": 24,
         "weights": {
           "stiffness": 28,
@@ -143,7 +172,10 @@
         "min": 10,
         "max": 90,
         "decimals": 0,
-        "idealRange": [35, 68],
+        "idealRange": [
+          35,
+          68
+        ],
         "baseValue": 48,
         "weights": {
           "overlapRatio": 30,

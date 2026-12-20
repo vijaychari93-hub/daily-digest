@@ -1,3 +1,4 @@
+import { BriefingCard } from './BriefingCard';
 import type { ArchiveEntry, DailyIssue, ReactionType } from '../types/digest';
 import { CLUSTER_META, TIER_META } from '../types/digest';
 import type { IssueProgress, PredictionCommit } from '../lib/storage';
@@ -134,6 +135,8 @@ export function IssueView({
             </button>
           </div>
         </header>
+
+        <BriefingCard briefing={issue.briefing} />
 
         <LeversModule
           key={`${issue.date}-levers`}

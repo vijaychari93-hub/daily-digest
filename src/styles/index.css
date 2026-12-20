@@ -1559,3 +1559,72 @@ dialog.app-dialog::backdrop {
     background: Highlight;
   }
 }
+
+/* Done footer (bottom of each module) */
+.module-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 1rem;
+}
+.module-done-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-primary, inherit);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.module-done-btn--done {
+  background: var(--accent-cedar-soft);
+  border-color: color-mix(in oklab, var(--accent-cedar) 45%, var(--border-hairline));
+  color: var(--accent-cedar);
+}
+.module-done-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+.module-done-status--done {
+  color: var(--accent-cedar);
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .module-done-btn { inline-size: 100%; }
+}
+
+/* Briefing card */
+.briefing-card {
+  background: var(--accent-cedar-soft);
+  border: 1px solid color-mix(in oklab, var(--accent-cedar) 30%, var(--border-hairline));
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  margin-block-end: 1.5rem;
+}
+.briefing-hook {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0.4rem 0 0.75rem;
+}
+.briefing-why { margin: 0 0 0.9rem; line-height: 1.5; }
+.briefing-terms {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.briefing-term {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+}
+.briefing-term dt { font-weight: 700; margin: 0 0 0.15rem; }
+.briefing-term dd { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.45; }
