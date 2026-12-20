@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+public/issues/_preview.json
+.DS_Store
+*.log
+coverage/

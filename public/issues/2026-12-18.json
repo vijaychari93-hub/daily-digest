@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-18",
+  "publishedAt": "2026-12-18T05:00:00+11:00",
+  "slug": "mechanical-watch-escapements-4hz-isochronism",
+  "title": "Why Mechanical Watches Tick at 4 Hz: Isochronism vs. Power Reserve",
+  "subtitle": "Inside the tiny spring-mass oscillator where faster ticks resist wrist shocks yet ruthlessly drain a coiled ribbon of steel.",
+  "estimatedMinutes": 7,
+  "rotation": {
+    "tier": "wildcard",
+    "primaryCluster": "outside-orbit",
+    "tags": ["horology", "oscillators", "friction", "energy-budgets"]
+  },
+  "levers": {
+    "title": "Mechanical Oscillator Budget",
+    "prompt": "Tune beat frequency, balance wheel inertia, mainspring torque, and overcoil geometry to trade timekeeping stability against power reserve.",
+    "systemLabel": "Isochronism vs. Energy Drain",
+    "controls": [
+      {
+        "id": "beatFrequency",
+        "type": "slider",
+        "label": "Oscillator Beat Frequency",
+        "unit": "Hz",
+        "min": 2.5,
+        "max": 5.0,
+        "step": 0.5,
+        "defaultValue": 4.0,
+        "lowLabel": "Slow (2.5 Hz)",
+        "highLabel": "Hi-beat (5.0 Hz)",
+        "effectSummary": "Higher frequency recovers from wrist jolts faster but multiplies impulse losses per hour."
+      },
+      {
+        "id": "rimInertia",
+        "type": "slider",
+        "label": "Balance Rim Inertia",
+        "unit": "mg·cm²",
+        "min": 6,
+        "max": 18,
+        "step": 2,
+        "defaultValue": 12,
+        "lowLabel": "Light (6)",
+        "highLabel": "Heavy (18)",
+        "effectSummary": "More rotational mass steadies rate against bumps but requires more energy per swing."
+      },
+      {
+        "id": "torqueReserve",
+        "type": "slider",
+        "label": "Mainspring Wind State",
+        "unit": "%",
+        "min": 15,
+        "max": 100,
+        "step": 5,
+        "defaultValue": 75,
+        "lowLabel": "Nearly unwound",
+        "highLabel": "Full wind",
+        "effectSummary": "As torque falls near empty, balance amplitude drops and positional gravity errors grow."
+      },
+      {
+        "id": "overcoilSpring",
+        "type": "toggle",
+        "label": "Breguet Overcoil Hairspring",
+        "defaultValue": true,
+        "offLabel": "Flat spiral",
+        "onLabel": "Concentric overcoil",
+        "effectSummary": "Breathes symmetrically around the pivot, keeping timing steady across vertical and flat positions."
+      }
+    ],
+    "presets": [
+      {
+        "id": "vintage-dress",
+        "label": "Vintage 2.5 Hz",
+        "description": "Gentle wear and decent reserve, but more sensitive to everyday wrist jolts.",
+        "values": {
+          "beatFrequency": 2.5,
+          "rimInertia": 14,
+          "torqueReserve": 70,
+          "overcoilSpring": false
+        }
+      },
+      {
+        "id": "modern-4hz",
+        "label": "Modern 4 Hz Standard",
+        "description": "The industry equilibrium: strong shock recovery with practical multi-day reserve.",
+        "values": {
+          "beatFrequency": 4.0,
+          "rimInertia": 12,
+          "torqueReserve": 80,
+          "overcoilSpring": true
+        }
+      },
+      {
+        "id": "high-beat-sprint",
+        "label": "5 Hz High-Beat",
+        "description": "Razor-steady positional accuracy paid for in rapid mainspring drain and pallet wear.",
+        "values": {
+          "beatFrequency": 5.0,
+          "rimInertia": 16,
+          "torqueReserve": 85,
+          "overcoilSpring": true
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "dailyDrift",
+        "label": "Positional Drift",
+        "unit": "s/day",
+        "min": 0.4,
+        "max": 12.0,
+        "decimals": 1,
+        "idealRange": [0.4, 3.5],
+        "baseValue": 9.2,
+        "weights": {
+          "beatFrequency": -3.2,
+          "rimInertia": -1.8,
+          "torqueReserve": -2.4,
+          "overcoilSpring": -1.6
+        },
+        "description": "Timing variance across dial-up, crown-down, and active-wrist orientations."
+      },
+      {
+        "id": "powerReserve",
+        "label": "Power Reserve",
+        "unit": "hrs",
+        "min": 24,
+        "max": 86,
+        "decimals": 0,
+        "idealRange": [48, 76],
+        "baseValue": 78,
+        "weights": {
+          "beatFrequency": -32,
+          "rimInertia": -14,
+          "torqueReserve": 8,
+          "overcoilSpring": 0
+        },
+        "description": "Hours of continuous running from one full mainspring wind."
+      },
+      {
+        "id": "shockRecovery",
+        "label": "Shock Stability",
+        "unit": "pts",
+        "min": 30,
+        "max": 98,
+        "decimals": 0,
+        "idealRange": [72, 96],
+        "baseValue": 38,
+        "weights": {
+          "beatFrequency": 32,
+          "rimInertia": 16,
+          "torqueReserve": 8,
+          "overcoilSpring": 4
+        },
+        "description": "How rapidly the oscillator shrugs off sudden wrist acceleration."
+      }
+    ],
+    "regimes": [
+      {
+        "id": "chronometer-zone",
+        "metricId": "dailyDrift",
+        "label": "Chronometer Precision",
+        "status": "optimal",
+        "min": 0.4,
+        "max": 3.5,
+        "insight": "Oscillator energy dominates gravity disturbances, keeping rate tight within a few seconds per day.",
+        "cue": "Consistent sweep and negligible drift whether worn active or resting overnight."
+      },
+      {
+        "id": "everyday-drift",
+        "metricId": "dailyDrift",
+        "label": "Serviceable Mechanical",
+        "status": "caution",
+        "min": 3.51,
+        "max": 6.8,
+        "insight": "Positional gravity effects creep in as torque or frequency drops, requiring weekly resetting.",
+        "cue": "Runs fine on the bench, but gains or loses noticeably when resting crown-down."
+      },
+      {
+        "id": "low-amplitude-stall",
+        "metricId": "dailyDrift",
+        "label": "Low-Amplitude Drift",
+        "status": "extreme",
+        "min": 6.81,
+        "max": 12.0,
+        "insight": "Insufficient oscillator energy lets tiny friction ripples skew every swing period.",
+        "cue": "Erratic timing swing; the escapement struggles to maintain clean isochronism."
+      }
+    ],
+    "causalLinks": [
+      {
+        "fromControlId": "beatFrequency",
+        "toOutputId": "powerReserve",
+        "polarity": "negative",
+        "mechanism": "Energy demand scales rapidly with oscillation frequency"
+      },
+      {
+        "fromControlId": "beatFrequency",
+        "toOutputId": "shockRecovery",
+        "polarity": "positive",
+        "mechanism": "Faster cycles average out transient wrist bumps"
+      },
+      {
+        "fromControlId": "torqueReserve",
+        "toOutputId": "dailyDrift",
+        "polarity": "negative",
+        "mechanism": "Higher torque sustains balance amplitude above 270 degrees"
+      },
+      {
+        "fromControlId": "overcoilSpring",
+        "toOutputId": "dailyDrift",
+        "polarity": "negative",
+        "mechanism": "Concentric breathing cancels center-of-gravity shift"
+      }
+    ]
+  },
+  "caseStudy": {
+    "title": "The Swiss Lever Escapement's Sliding-Friction Tax",
+    "context": "A wristwatch mainspring holds barely 1 joule of energy—less than a single AAA battery divided by five thousand—yet must keep accurate time for 48 to 72 hours. Roughly two-thirds of that energy disappears in the escapement before reaching the balance wheel.",
+    "constraint": {
+      "label": "Energy & Lubrication Wall",
+      "statement": "Every beat slides ruby pallet stones across steel teeth, requiring microscopic oil films that degrade faster at 5 Hz.",
+      "metric": "~1 joule total barrel energy"
+    },
+    "callouts": [
+      {
+        "heading": "Why 4 Hz Won",
+        "detail": "At 28,800 vibrations per hour, modern lubricants survive 5–10 years while wrist-motion errors stay tightly controlled."
+      },
+      {
+        "heading": "Cubic Power Penalty",
+        "detail": "Raising oscillator frequency sharply increases aerodynamic drag and impulse energy needed from the same tiny barrel."
+      },
+      {
+        "heading": "Radial vs. Sliding Impulse",
+        "detail": "George Daniels' Co-Axial escapement replaced sliding push with radial taps, slashing lubricant dependence at the cost of tighter tolerances."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "gain": "Jumping from 3 Hz to 5 Hz stabilizes rate during active wrist motion and refines chronograph resolution.",
+        "cost": "Pallet friction spikes, shortening oil longevity and shrinking power reserve unless barrel size grows."
+      },
+      {
+        "gain": "Silicon hairsprings ignore magnetic fields and need zero lubrication on escape teeth.",
+        "cost": "They cannot be hand-adjusted with tweezers by an independent watchmaker decades later."
+      }
+    ],
+    "takeaway": "Almost every iconic watch engineering breakthrough is a workaround for the fixed 1-joule energy budget inside a wristwatch barrel."
+  },
+  "predictions": [
+    {
+      "id": "pred-5hz-penalty",
+      "kind": "multiple-choice",
+      "question": "If you redesign a mechanical caliber to run at 5 Hz instead of 3 Hz while keeping the exact same mainspring barrel and balance rim inertia, what is the immediate bottleneck?",
+      "hint": "Think about how many impulses per hour the mainspring must fund.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Power reserve drops steeply and escapement wear accelerates."
+        },
+        {
+          "id": "b",
+          "label": "The watch runs twice as fast on the dial and shows 48 hours per day."
+        },
+        {
+          "id": "c",
+          "label": "The hairspring becomes permanently magnetized by air friction."
+        },
+        {
+          "id": "d",
+          "label": "Power reserve increases because momentum keeps the wheel spinning longer."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Gear ratios still display normal time, but oscillating faster demands far more energy per second to overcome air drag and sliding pallet friction—draining the same mainspring much sooner."
+    },
+    {
+      "id": "pred-4hz-vph",
+      "kind": "numeric-range",
+      "question": "Each full 1 Hz cycle consists of two half-swings (two ticks). How many vibrations per hour (vph) does a standard 4 Hz mechanical movement produce?",
+      "hint": "4 Hz = 8 ticks per second; multiply by 3,600 seconds in an hour.",
+      "unit": "vph",
+      "min": 14400,
+      "max": 43200,
+      "step": 600,
+      "correctValue": 28800,
+      "tolerance": 1200,
+      "explanation": "4 Hz equals 8 half-oscillations per second. Multiplying 8 × 3,600 seconds gives 28,800 vibrations per hour—the classic smooth-sweep cadence of modern mechanical watches."
+    }
+  ],
+  "wordOfTheDay": {
+    "word": "perspicacious",
+    "ipa": "/ˌpɜːspɪˈkeɪʃəs/",
+    "pronunciation": "pur-spih-KAY-shus",
+    "partOfSpeech": "adjective",
+    "definition": "Having a ready, penetrating insight into subtle mechanisms, distinctions, or hidden constraints.",
+    "etymology": "From Latin perspicax ('sharp-sighted'), from perspicere ('to look through': per- + specere 'to look').",
+    "registerNote": "Elevated and admiring—ideal for describing sharp engineering diagnosis or perceptive critique.",
+    "example": "A perspicacious watchmaker spotted the subtle amplitude drop long before the watch lost a single minute.",
+    "thematicTieIn": "Designing around invisible micro-friction inside a 30 mm case rewards perspicacious first-principles thinking."
+  }
+}

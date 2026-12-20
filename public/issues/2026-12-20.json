@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-20",
+  "publishedAt": "2026-12-20T05:00:00+11:00",
+  "slug": "bicarbonate-buffering-soft-water-pourover",
+  "title": "Bicarbonate Buffering & Perceived Acidity in Soft-Water Pour-Over",
+  "subtitle": "Why two brews with identical extraction yields can taste either razor-sharp or chalky-flat depending on 25 ppm of alkalinity.",
+  "estimatedMinutes": 7,
+  "rotation": {
+    "tier": "anchor",
+    "primaryCluster": "coffee-extraction",
+    "tags": ["water-chemistry", "alkalinity", "pour-over", "extraction"]
+  },
+  "levers": {
+    "title": "Pour-Over Chemistry & Extraction Bench",
+    "prompt": "Shift water alkalinity, grind size, temperature, and bloom swirl to balance extraction yield against buffered acidity.",
+    "systemLabel": "Extraction & Buffer Equilibrium",
+    "controls": [
+      {
+        "id": "alkalinity",
+        "type": "slider",
+        "label": "Water Alkalinity (KH)",
+        "unit": "ppm",
+        "min": 5,
+        "max": 120,
+        "step": 5,
+        "defaultValue": 35,
+        "lowLabel": "Ultra-soft (5)",
+        "highLabel": "Hard buffer (120)",
+        "effectSummary": "Bicarbonate ions neutralize organic fruit acids before they hit the palate."
+      },
+      {
+        "id": "grindSize",
+        "type": "slider",
+        "label": "Grind Particle Size",
+        "unit": "µm",
+        "min": 450,
+        "max": 950,
+        "step": 25,
+        "defaultValue": 650,
+        "lowLabel": "Fine (450)",
+        "highLabel": "Coarse (950)",
+        "effectSummary": "Finer particles raise surface area and flow resistance, pulling more solubles and bitter tannins."
+      },
+      {
+        "id": "brewTemp",
+        "type": "slider",
+        "label": "Slurry Temperature",
+        "unit": "°C",
+        "min": 86,
+        "max": 98,
+        "step": 1,
+        "defaultValue": 94,
+        "lowLabel": "Cool (86°C)",
+        "highLabel": "Off-boil (98°C)",
+        "effectSummary": "Higher thermal energy accelerates diffusion of both sweet sugars and heavier roast compounds."
+      },
+      {
+        "id": "bloomSwirl",
+        "type": "toggle",
+        "label": "Aggressive Bloom Swirl",
+        "defaultValue": false,
+        "offLabel": "Gentle wet",
+        "onLabel": "High agitation",
+        "effectSummary": "Wets dry pockets fast but can migrate fines to the paper wall and stall drawdown."
+      }
+    ],
+    "presets": [
+      {
+        "id": "melbourne-tap",
+        "label": "Ultra-Soft Tap",
+        "description": "Very low alkalinity (~10 ppm) leaves organic acids unbuffered and sharp.",
+        "values": {
+          "alkalinity": 10,
+          "grindSize": 675,
+          "brewTemp": 93,
+          "bloomSwirl": false
+        }
+      },
+      {
+        "id": "sweet-spot",
+        "label": "Balanced Filter",
+        "description": "Moderate KH (~35 ppm) cushions sharp acids while preserving stone-fruit clarity.",
+        "values": {
+          "alkalinity": 35,
+          "grindSize": 650,
+          "brewTemp": 94,
+          "bloomSwirl": false
+        }
+      },
+      {
+        "id": "chalky-hard",
+        "label": "High-KH Municipal",
+        "description": "Heavy bicarbonate (105 ppm) flattens brightness into a muted, chalky finish.",
+        "values": {
+          "alkalinity": 105,
+          "grindSize": 575,
+          "brewTemp": 96,
+          "bloomSwirl": true
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "extractionYield",
+        "label": "Extraction Yield",
+        "unit": "%",
+        "min": 14,
+        "max": 25,
+        "decimals": 1,
+        "idealRange": [19.5, 21.5],
+        "baseValue": 21.6,
+        "weights": {
+          "grindSize": -5.4,
+          "brewTemp": 2.4,
+          "bloomSwirl": 0.9,
+          "alkalinity": -0.3
+        },
+        "description": "Percentage of dry coffee mass dissolved into the cup."
+      },
+      {
+        "id": "perceivedAcidity",
+        "label": "Perceived Acidity",
+        "unit": "/10",
+        "min": 1,
+        "max": 10,
+        "decimals": 1,
+        "idealRange": [5.5, 7.5],
+        "baseValue": 8.4,
+        "weights": {
+          "alkalinity": -5.6,
+          "grindSize": 1.1,
+          "brewTemp": -0.6,
+          "bloomSwirl": -0.4
+        },
+        "description": "Sensory crispness after bicarbonate buffering neutralizes free hydrogen ions."
+      },
+      {
+        "id": "cupClarity",
+        "label": "Cup Clarity",
+        "unit": "pts",
+        "min": 20,
+        "max": 100,
+        "decimals": 0,
+        "idealRange": [74, 92],
+        "baseValue": 74,
+        "weights": {
+          "alkalinity": -24,
+          "grindSize": 22,
+          "brewTemp": 8,
+          "bloomSwirl": -11
+        },
+        "description": "Flavor separation and clean finish versus muddy fines or chalky dullness."
+      }
+    ],
+    "regimes": [
+      {
+        "id": "sharp-unbuffered",
+        "metricId": "perceivedAcidity",
+        "label": "Unbuffered & Piercing",
+        "status": "caution",
+        "min": 7.6,
+        "max": 10,
+        "insight": "Too little bicarbonate leaves citric and malic acids raw, overpowering delicate sweetness.",
+        "cue": "Tastes sour-sharp on the sides of the tongue with a thin, hollow finish."
+      },
+      {
+        "id": "pellucid-sweet-spot",
+        "metricId": "perceivedAcidity",
+        "label": "Balanced Clarity",
+        "status": "optimal",
+        "min": 5.5,
+        "max": 7.5,
+        "insight": "Buffer capacity softens the jagged edge of acids without erasing terroir brightness.",
+        "cue": "Juicy stone-fruit acidity, structured sweetness, and a clean tea-like aftertaste."
+      },
+      {
+        "id": "muted-buffered",
+        "metricId": "perceivedAcidity",
+        "label": "Over-Buffered & Flat",
+        "status": "extreme",
+        "min": 1,
+        "max": 5.49,
+        "insight": "Excess bicarbonate neutralizes desirable acids before they can register as vibrant flavor.",
+        "cue": "Tastes papery, chalky, and flat even if extraction yield is technically on target."
+      }
+    ],
+    "causalLinks": [
+      {
+        "fromControlId": "alkalinity",
+        "toOutputId": "perceivedAcidity",
+        "polarity": "negative",
+        "mechanism": "HCO3- binds H+ ions from citric and malic acids"
+      },
+      {
+        "fromControlId": "grindSize",
+        "toOutputId": "extractionYield",
+        "polarity": "negative",
+        "mechanism": "Coarser particles reduce surface area and extraction time"
+      },
+      {
+        "fromControlId": "brewTemp",
+        "toOutputId": "extractionYield",
+        "polarity": "positive",
+        "mechanism": "Higher thermal energy speeds solute diffusion"
+      },
+      {
+        "fromControlId": "bloomSwirl",
+        "toOutputId": "cupClarity",
+        "polarity": "negative",
+        "mechanism": "Fines migrate downward, increasing channeling and astringency"
+      }
+    ]
+  },
+  "caseStudy": {
+    "title": "The Ultra-Soft Reservoir Paradox",
+    "context": "Cities fed by protected mountain catchments often deliver tap water with total hardness near 12 ppm and carbonate alkalinity below 10 ppm. On paper it looks pristine, yet light-roasted washed coffees brewed with it frequently taste metallic and sour.",
+    "constraint": {
+      "label": "Chemical Bottleneck",
+      "statement": "Low magnesium reduces aromatic binding, while near-zero bicarbonate leaves coffee acids completely unbuffered.",
+      "metric": "< 10 ppm CaCO3 alkalinity"
+    },
+    "callouts": [
+      {
+        "heading": "Extraction ≠ Perception",
+        "detail": "Refractometer yield can sit right at 20.5%, yet the cup still reads under-extracted because unbuffered pH drops sharply."
+      },
+      {
+        "heading": "Why Grinding Finer Backfires",
+        "detail": "Chasing sweetness with a finer grind extracts drying astringent compounds before solving the missing buffer."
+      },
+      {
+        "heading": "Tiny Salt Dose, Huge Shift",
+        "detail": "Adding roughly 30 ppm potassium bicarbonate and 40 ppm magnesium sulfate transforms the same beans in one pour."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "gain": "Higher KH (35-45 ppm) rounds off piercing citrus notes into juicy sweetness.",
+        "cost": "Pushing past 60 ppm mutes floral aromatics and makes distinct origins taste generic."
+      },
+      {
+        "gain": "Magnesium-heavy hardness pulls vibrant fruity esters out of light roasts.",
+        "cost": "Excess calcium hardness builds creamy body at the expense of crisp high-note separation."
+      }
+    ],
+    "takeaway": "When a light-roast pour-over tastes simultaneously sour and drying, check water alkalinity before touching the grinder dial."
+  },
+  "predictions": [
+    {
+      "id": "pred-kh-jump",
+      "kind": "multiple-choice",
+      "question": "You brew the exact same washed Kenyan pour-over recipe with two waters: 30 ppm KH vs. 110 ppm KH (identical hardness). What changes most noticeably?",
+      "hint": "Think about what bicarbonate reacts with inside the coffee slurry.",
+      "options": [
+        {
+          "id": "a",
+          "label": "The 110 ppm brew tastes noticeably flatter and duller despite similar extraction yield."
+        },
+        {
+          "id": "b",
+          "label": "The 110 ppm brew tastes sharper and more citrus-forward because higher minerals raise acidity."
+        },
+        {
+          "id": "c",
+          "label": "Drawdown stalls by 60+ seconds because bicarbonate clogs paper filter pores."
+        },
+        {
+          "id": "d",
+          "label": "Only caffeine content changes; flavor balance stays nearly identical."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Bicarbonate acts as a proton sponge. Raising KH from 30 to 110 ppm neutralizes a large share of coffee's organic acids, collapsing perceived vibrancy into a chalky, muted cup even when extraction yield barely moves."
+    },
+    {
+      "id": "pred-kh-target",
+      "kind": "numeric-range",
+      "question": "For a bright, washed light-roast pour-over, what target carbonate alkalinity (KH, in ppm as CaCO3) sits right in the specialty sweet spot?",
+      "hint": "Well above ultra-soft rainwater (~5 ppm), well below hard tap water (~120 ppm).",
+      "unit": "ppm CaCO3",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "correctValue": 35,
+      "tolerance": 10,
+      "explanation": "Specialty Coffee Association and barista water targets cluster around 30–45 ppm CaCO3 alkalinity for filter coffee—enough buffer to tame harshness while letting complex fruit acids shine."
+    }
+  ],
+  "wordOfTheDay": {
+    "word": "pellucid",
+    "ipa": "/pəˈluːsɪd/",
+    "pronunciation": "puh-LOO-sid",
+    "partOfSpeech": "adjective",
+    "definition": "Translucently clear in appearance, sound, or expression; effortlessly lucid without muddiness.",
+    "etymology": "From Latin pellucidus, combining per- ('through') and lucidus ('bright, clear'), from lux ('light').",
+    "registerNote": "Literary yet crisp—works well in tasting notes, architectural critique, or praising clear prose.",
+    "example": "After dialing back agitation, the pour-over shifted from muddy to pellucid, separating jasmine from white peach.",
+    "thematicTieIn": "A well-buffered, low-fines filter brew achieves pellucid clarity where every flavor layer stays distinct."
+  }
+}

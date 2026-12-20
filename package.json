@@ -1,0 +1,34 @@
+{
+  "name": "daily-digest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hosted, archiving 5-10 minute daily interactive learning digest",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && npm run validate:issues && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate:issues": "node scripts/validate-issues.mjs",
+    "build:archive": "node scripts/build-archive.mjs",
+    "ingest:issue": "node scripts/ingest-issue.mjs",
+    "preview:packet": "node scripts/preview-packet.mjs"
+  },
+  "dependencies": {
+    "input-switch-polyfill": "^1.0.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-19",
+  "publishedAt": "2026-12-19T05:00:00+11:00",
+  "slug": "load-paths-kigumi-joinery-and-achilles-tendons",
+  "title": "Tension Without Nails: Load Paths in Kigumi Timber & Achilles Tendons",
+  "subtitle": "How centuries-old Japanese joinery and human elastic tendons both survive violent shock by trading rigidity for controlled compliance.",
+  "estimatedMinutes": 8,
+  "rotation": {
+    "tier": "bridge",
+    "primaryCluster": "strength-mobility",
+    "secondaryCluster": "japanese-architecture",
+    "tags": ["biomechanics", "kigumi", "elastic-recoil", "damping"]
+  },
+  "levers": {
+    "title": "Compliant Load-Path Simulator",
+    "prompt": "Adjust stiffness, joint overlap, loading speed, and elastic recoil to compare shock damping against energy return.",
+    "systemLabel": "Compliance vs. Energy Return",
+    "controls": [
+      {
+        "id": "stiffness",
+        "type": "slider",
+        "label": "Structural Stiffness",
+        "unit": "kN/m",
+        "min": 15,
+        "max": 65,
+        "step": 5,
+        "defaultValue": 40,
+        "lowLabel": "Compliant (15)",
+        "highLabel": "Rigid (65)",
+        "effectSummary": "Higher stiffness stores elastic energy quickly but transmits sharper peak force into junctions."
+      },
+      {
+        "id": "overlapRatio",
+        "type": "slider",
+        "label": "Interlock / Fascial Overlap",
+        "unit": "%",
+        "min": 20,
+        "max": 80,
+        "step": 5,
+        "defaultValue": 55,
+        "lowLabel": "Shallow (20%)",
+        "highLabel": "Deep seat (80%)",
+        "effectSummary": "Wider bearing surfaces spread shear loads and dissipate shock via controlled micro-slip."
+      },
+      {
+        "id": "loadingRate",
+        "type": "slider",
+        "label": "Impact Loading Rate",
+        "unit": "m/s",
+        "min": 0.5,
+        "max": 4.5,
+        "step": 0.5,
+        "defaultValue": 2.5,
+        "lowLabel": "Slow grind (0.5)",
+        "highLabel": "Plyo strike (4.5)",
+        "effectSummary": "Fast stretch cycles favor elastic tendon recoil over slow muscular shortening."
+      },
+      {
+        "id": "elasticRebound",
+        "type": "toggle",
+        "label": "Short Ground-Contact Rebound",
+        "defaultValue": true,
+        "offLabel": "Pause / absorb",
+        "onLabel": "Fast recoil",
+        "effectSummary": "Reversing direction within ~200 ms recovers stored strain energy instead of losing it as heat."
+      }
+    ],
+    "presets": [
+      {
+        "id": "pagoda-damping",
+        "label": "Pagoda Seismic Sway",
+        "description": "Deep timber overlap and moderate stiffness bleed earthquake energy as friction.",
+        "values": {
+          "stiffness": 25,
+          "overlapRatio": 75,
+          "loadingRate": 2.0,
+          "elasticRebound": false
+        }
+      },
+      {
+        "id": "pogo-recoil",
+        "label": "Achilles Pogo Hop",
+        "description": "Tuned tendon stiffness and rapid rebound maximize spring-like energy return.",
+        "values": {
+          "stiffness": 45,
+          "overlapRatio": 55,
+          "loadingRate": 3.5,
+          "elasticRebound": true
+        }
+      },
+      {
+        "id": "brittle-spike",
+        "label": "Over-Rigid Impact",
+        "description": "Excess stiffness with shallow bearing area spikes local stress under fast impacts.",
+        "values": {
+          "stiffness": 65,
+          "overlapRatio": 25,
+          "loadingRate": 4.5,
+          "elasticRebound": false
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "energyReturn",
+        "label": "Elastic Energy Return",
+        "unit": "%",
+        "min": 15,
+        "max": 92,
+        "decimals": 0,
+        "idealRange": [62, 85],
+        "baseValue": 26,
+        "weights": {
+          "stiffness": 24,
+          "loadingRate": 18,
+          "elasticRebound": 22,
+          "overlapRatio": -6
+        },
+        "description": "Share of impact work returned as elastic rebound instead of lost as heat."
+      },
+      {
+        "id": "peakStress",
+        "label": "Peak Junction Stress",
+        "unit": "MPa",
+        "min": 8,
+        "max": 85,
+        "decimals": 1,
+        "idealRange": [18, 42],
+        "baseValue": 24,
+        "weights": {
+          "stiffness": 28,
+          "loadingRate": 24,
+          "overlapRatio": -26,
+          "elasticRebound": 6
+        },
+        "description": "Concentrated shear stress at the joint shoulder or tendon insertion."
+      },
+      {
+        "id": "dampingCapacity",
+        "label": "Shock Damping",
+        "unit": "%",
+        "min": 10,
+        "max": 90,
+        "decimals": 0,
+        "idealRange": [35, 68],
+        "baseValue": 48,
+        "weights": {
+          "overlapRatio": 30,
+          "stiffness": -24,
+          "elasticRebound": -14,
+          "loadingRate": -6
+        },
+        "description": "Ability to absorb sudden lateral or vertical spikes without catastrophic failure."
+      }
+    ],
+    "regimes": [
+      {
+        "id": "mushy-absorption",
+        "metricId": "peakStress",
+        "label": "High-Damping Cushion",
+        "status": "caution",
+        "min": 8,
+        "max": 17.9,
+        "insight": "Very safe against shock, but too compliant for snappy force transfer or crisp rebound.",
+        "cue": "Feels damped and soft; ideal for seismic sway, sluggish for sprinting."
+      },
+      {
+        "id": "tuned-equipoise",
+        "metricId": "peakStress",
+        "label": "Tuned Compliant Range",
+        "status": "optimal",
+        "min": 18,
+        "max": 42,
+        "insight": "Distributes load across broad contact geometry while preserving crisp elastic stiffness.",
+        "cue": "Springy, quiet landings and self-centering joints that shrug off repeated cycles."
+      },
+      {
+        "id": "shear-overload",
+        "metricId": "peakStress",
+        "label": "Stress Concentration Risk",
+        "status": "extreme",
+        "min": 42.1,
+        "max": 85,
+        "insight": "High stiffness plus narrow load paths concentrates shear at one brittle choke point.",
+        "cue": "Harsh impact jar—where steel nails split wood and sudden plyo volume irritates tendons."
+      }
+    ],
+    "causalLinks": [
+      {
+        "fromControlId": "stiffness",
+        "toOutputId": "energyReturn",
+        "polarity": "positive",
+        "mechanism": "Stiffer springs store higher elastic strain per millimeter"
+      },
+      {
+        "fromControlId": "overlapRatio",
+        "toOutputId": "peakStress",
+        "polarity": "negative",
+        "mechanism": "Larger bearing area spreads force across wood fibers or collagen"
+      },
+      {
+        "fromControlId": "loadingRate",
+        "toOutputId": "peakStress",
+        "polarity": "positive",
+        "mechanism": "Rapid impulse leaves less time for gradual viscoelastic relaxation"
+      },
+      {
+        "fromControlId": "elasticRebound",
+        "toOutputId": "energyReturn",
+        "polarity": "positive",
+        "mechanism": "Immediate reversal recycles stored strain before heat dissipation"
+      }
+    ]
+  },
+  "caseStudy": {
+    "title": "Hōryū-ji's Floating Pillar & the Human Ankle Spring",
+    "context": "No historic five-story wooden pagoda in Japan has collapsed in an earthquake, even where rigid steel towers buckled. The same mechanical strategy governs how the human calf-Achilles complex handles 6–8× bodyweight during sprinting.",
+    "constraint": {
+      "label": "Dynamic Shock Limit",
+      "statement": "Brittle point fasteners fail when cyclic shock reverses direction faster than material can yield.",
+      "metric": "< 200 ms elastic reversal window"
+    },
+    "callouts": [
+      {
+        "heading": "Out-of-Phase Snake Dance",
+        "detail": "Hōryū-ji's stacked stories slide independently around a suspended central shinbashira pillar, canceling resonant sway."
+      },
+      {
+        "heading": "Friction as Fuse",
+        "detail": "Interlocking kigumi mortise joints flex slightly under lateral load, converting violent kinetic energy into harmless wood-on-wood friction."
+      },
+      {
+        "heading": "Isometric Muscle, Elastic Tendon",
+        "detail": "During quick hops, calf muscle fibers contract nearly isometrically while the Achilles stretches and snaps back like a bowstring."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "gain": "Compliant interlocking joints survive huge seismic impulses without snapping.",
+        "cost": "They require precision craft and settle slightly over decades under seasonal humidity."
+      },
+      {
+        "gain": "Heavy slow-tempo strength work builds tendon cross-sectional stiffness over months.",
+        "cost": "Jumping straight into high-speed plyometrics outpaces collagen remodeling and spikes insertion strain."
+      }
+    ],
+    "takeaway": "Resilient systems—whether cedar temples or lower limbs—don't defeat shock with absolute rigidity; they route force through broad, compliant springs."
+  },
+  "predictions": [
+    {
+      "id": "pred-kigumi-bolts",
+      "kind": "multiple-choice",
+      "question": "Why can replacing traditional interlocking kigumi timber joints with rigid steel bolts sometimes worsen earthquake damage in a wooden frame?",
+      "hint": "Compare how a wide wooden scarf joint vs. a thin metal bolt transfers lateral shear.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Steel bolts concentrate shear onto small cross-sections, splitting surrounding timber fibers."
+        },
+        {
+          "id": "b",
+          "label": "Steel bolts melt from friction during a 30-second tremor."
+        },
+        {
+          "id": "c",
+          "label": "Timber joints are completely rigid and never allow micro-movement."
+        },
+        {
+          "id": "d",
+          "label": "Bolts make the roof significantly heavier, doubling gravity load."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A steel bolt is far stiffer than cedar or cypress. Under lateral shaking, force concentrates on the narrow bolt hole instead of spreading across broad interlocking wood faces, causing the timber to crush or split."
+    },
+    {
+      "id": "pred-achilles-recycle",
+      "kind": "numeric-range",
+      "question": "During steady-state distance running, roughly what percentage of total mechanical stride energy is recycled passively by the elastic recoil of the Achilles tendon and foot arch?",
+      "hint": "Significant enough to cut metabolic cost dramatically, though muscles still supply the majority.",
+      "unit": "%",
+      "min": 5,
+      "max": 85,
+      "step": 5,
+      "correctValue": 35,
+      "tolerance": 10,
+      "explanation": "Classic biomechanics measurements (Ker & Alexander) found the Achilles tendon returns roughly 35% of stride mechanical energy—and together with the plantar arch, up to ~50%—acting as a biological spring."
+    }
+  ],
+  "wordOfTheDay": {
+    "word": "equipoise",
+    "ipa": "/ˈiːkwɪpɔɪz/",
+    "pronunciation": "EE-kwih-poiz",
+    "partOfSpeech": "noun",
+    "definition": "A state of balanced forces or counteracting tensions; dynamic equilibrium rather than dead stillness.",
+    "etymology": "From Latin aequi- ('equal') + Middle French pois ('weight'), cognate with 'poise' and 'counterpoise'.",
+    "registerNote": "Formal and exact—especially vivid when describing structures, movement, or competing constraints.",
+    "example": "The pagoda held its equipoise through the tremor by letting each eaves tier counterbalance the next.",
+    "thematicTieIn": "Both kigumi frames and springy tendons live in equipoise between stiffness for transfer and compliance for survival."
+  }
+}

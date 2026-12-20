@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-20T05:00:00+11:00",
+  "timezone": "Australia/Sydney",
+  "dropTimeLocal": "05:00",
+  "issueCount": 3,
+  "rotationSummary": {
+    "anchor": 1,
+    "bridge": 1,
+    "wildcard": 1
+  },
+  "issues": [
+    {
+      "date": "2026-12-20",
+      "publishedAt": "2026-12-20T05:00:00+11:00",
+      "slug": "bicarbonate-buffering-soft-water-pourover",
+      "title": "Bicarbonate Buffering & Perceived Acidity in Soft-Water Pour-Over",
+      "subtitle": "Why two brews with identical extraction yields can taste either razor-sharp or chalky-flat depending on 25 ppm of alkalinity.",
+      "estimatedMinutes": 7,
+      "tier": "anchor",
+      "primaryCluster": "coffee-extraction",
+      "tags": [
+        "water-chemistry",
+        "alkalinity",
+        "pour-over",
+        "extraction"
+      ],
+      "wordOfTheDay": {
+        "word": "pellucid",
+        "partOfSpeech": "adjective",
+        "definition": "Translucently clear in appearance, sound, or expression; effortlessly lucid without muddiness."
+      },
+      "path": "issues/2026-12-20.json"
+    },
+    {
+      "date": "2026-12-19",
+      "publishedAt": "2026-12-19T05:00:00+11:00",
+      "slug": "load-paths-kigumi-joinery-and-achilles-tendons",
+      "title": "Tension Without Nails: Load Paths in Kigumi Timber & Achilles Tendons",
+      "subtitle": "How centuries-old Japanese joinery and human elastic tendons both survive violent shock by trading rigidity for controlled compliance.",
+      "estimatedMinutes": 8,
+      "tier": "bridge",
+      "primaryCluster": "strength-mobility",
+      "tags": [
+        "biomechanics",
+        "kigumi",
+        "elastic-recoil",
+        "damping"
+      ],
+      "wordOfTheDay": {
+        "word": "equipoise",
+        "partOfSpeech": "noun",
+        "definition": "A state of balanced forces or counteracting tensions; dynamic equilibrium rather than dead stillness."
+      },
+      "path": "issues/2026-12-19.json",
+      "secondaryCluster": "japanese-architecture"
+    },
+    {
+      "date": "2026-12-18",
+      "publishedAt": "2026-12-18T05:00:00+11:00",
+      "slug": "mechanical-watch-escapements-4hz-isochronism",
+      "title": "Why Mechanical Watches Tick at 4 Hz: Isochronism vs. Power Reserve",
+      "subtitle": "Inside the tiny spring-mass oscillator where faster ticks resist wrist shocks yet ruthlessly drain a coiled ribbon of steel.",
+      "estimatedMinutes": 7,
+      "tier": "wildcard",
+      "primaryCluster": "outside-orbit",
+      "tags": [
+        "horology",
+        "oscillators",
+        "friction",
+        "energy-budgets"
+      ],
+      "wordOfTheDay": {
+        "word": "perspicacious",
+        "partOfSpeech": "adjective",
+        "definition": "Having a ready, penetrating insight into subtle mechanisms, distinctions, or hidden constraints."
+      },
+      "path": "issues/2026-12-18.json"
+    }
+  ]
+}

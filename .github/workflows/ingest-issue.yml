@@ -1,0 +1,121 @@
+name: Ingest Daily Digest Issue
+
+on:
+  repository_dispatch:
+    types: [daily-digest-ingest]
+  workflow_dispatch:
+    inputs:
+      issue_json:
+        description: 'Raw Daily Digest JSON payload (schemaVersion 1.0)'
+        required: true
+        type: string
+      publish_mode:
+        description: 'Publish directly to main or open a review PR'
+        required: false
+        default: 'direct'
+        type: choice
+        options:
+          - direct
+          - pr
+      force_overwrite:
+        description: 'Allow overwriting an existing date file (use with caution)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ingest-daily-digest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Extract and ingest issue payload
+        id: ingest
+        env:
+          DISPATCH_ISSUE: ${{ toJson(github.event.client_payload.issue) }}
+          DISPATCH_MODE: ${{ github.event.client_payload.publish_mode }}
+          DISPATCH_FORCE: ${{ github.event.client_payload.force_overwrite }}
+          MANUAL_ISSUE: ${{ inputs.issue_json }}
+          MANUAL_MODE: ${{ inputs.publish_mode }}
+          MANUAL_FORCE: ${{ inputs.force_overwrite }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const raw = process.env.MANUAL_ISSUE || process.env.DISPATCH_ISSUE;
+            if (!raw || raw === "null") {
+              console.error("No issue payload provided.");
+              process.exit(1);
+            }
+            const parsed = JSON.parse(raw);
+            fs.writeFileSync("/tmp/incoming-issue.json", JSON.stringify(parsed, null, 2));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `issue_date=${parsed.date}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `issue_slug=${parsed.slug}\n`);
+            const mode = process.env.MANUAL_MODE || process.env.DISPATCH_MODE || "direct";
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `publish_mode=${mode}\n`);
+            const force = process.env.MANUAL_FORCE === "true" || process.env.DISPATCH_FORCE === "true";
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `force_flag=${force ? "--force" : ""}\n`);
+          '
+          node scripts/ingest-issue.mjs --file /tmp/incoming-issue.json ${{ steps.ingest.outputs.force_flag }}
+
+      - name: Run full verification gate before publishing
+        run: |
+          npm run typecheck
+          npm test
+          npm run validate:issues
+          npm run build
+
+      - name: Commit and push directly to main
+        if: steps.ingest.outputs.publish_mode == 'direct'
+        run: |
+          git config user.name "daily-digest-bot"
+          git config user.email "daily-digest-bot@users.noreply.github.com"
+          git add public/issues/${{ steps.ingest.outputs.issue_date }}.json public/archive.json
+          git commit -m "chore(issue): publish ${{ steps.ingest.outputs.issue_date }} (${{ steps.ingest.outputs.issue_slug }})"
+          git push origin HEAD:main
+
+      - name: Trigger GitHub Pages deploy after direct publish
+        if: steps.ingest.outputs.publish_mode == 'direct'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Note: commits pushed with GITHUB_TOKEN do not automatically trigger push workflows,
+          # so we dispatch ci-deploy.yml explicitly.
+          gh workflow run ci-deploy.yml --ref main
+
+      - name: Open review PR
+        if: steps.ingest.outputs.publish_mode == 'pr'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="issue/${{ steps.ingest.outputs.issue_date }}"
+          git config user.name "daily-digest-bot"
+          git config user.email "daily-digest-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add public/issues/${{ steps.ingest.outputs.issue_date }}.json public/archive.json
+          git commit -m "chore(issue): stage ${{ steps.ingest.outputs.issue_date }} (${{ steps.ingest.outputs.issue_slug }})"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "Daily Digest: ${{ steps.ingest.outputs.issue_date }}" \
+            --body "Automated 5:00 AM AEDT Daily Digest issue staged after passing schema, scannability, privacy, and build checks." \
+            --base main \
+            --head "$BRANCH"
