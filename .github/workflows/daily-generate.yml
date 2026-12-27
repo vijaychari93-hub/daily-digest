@@ -1,0 +1,76 @@
+name: Daily Generate & Publish
+
+on:
+  schedule:
+    - cron: '0 18 * * *' # 18:00 UTC = 05:00 AEDT (UTC+11, Oct-Apr). Use '0 19 * * *' for AEST (Apr-Oct).
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Override issue date (YYYY-MM-DD); blank = today in Sydney'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily-generate
+  cancel-in-progress: false
+
+env:
+  NTFY_TOPIC: ${{ vars.NTFY_TOPIC || 'daily-digest-vijay-7f3k2q' }}
+  SITE_URL: https://vijaychari93-hub.github.io/daily-digest/
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Generate issue with Gemini
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-issue.mjs ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
+
+      - name: Verification gate
+        if: steps.gen.outputs.issue_date != ''
+        run: |
+          npm run typecheck
+          npm test
+          npm run validate:issues
+          npm run build
+
+      - name: Commit and push
+        if: steps.gen.outputs.issue_date != ''
+        run: |
+          git config user.name "daily-digest-bot"
+          git config user.email "daily-digest-bot@users.noreply.github.com"
+          git add public/issues public/archive.json
+          git commit -m "chore(issue): auto-publish ${{ steps.gen.outputs.issue_date }}"
+          git push origin HEAD:main
+
+      - name: Deploy site
+        if: steps.gen.outputs.issue_date != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run ci-deploy.yml --ref main
+
+      - name: Notify (success)
+        if: steps.gen.outputs.issue_date != ''
+        run: |
+          curl -s -H "Title: Daily Digest is ready" -H "Click: ${SITE_URL}" -H "Tags: coffee,books" \
+            -d "${{ steps.gen.outputs.issue_title }} (5-10 min)" "https://ntfy.sh/${NTFY_TOPIC}"
+
+      - name: Notify (failure)
+        if: failure()
+        run: |
+          curl -s -H "Title: Daily Digest failed to generate" -H "Priority: high" -H "Tags: warning" \
+            -H "Click: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            -d "Yesterday's issue stays live. Tap to see the run." "https://ntfy.sh/${NTFY_TOPIC}"

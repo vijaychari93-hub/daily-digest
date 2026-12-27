@@ -13,7 +13,8 @@
     "validate:issues": "node scripts/validate-issues.mjs",
     "build:archive": "node scripts/build-archive.mjs",
     "ingest:issue": "node scripts/ingest-issue.mjs",
-    "preview:packet": "node scripts/preview-packet.mjs"
+    "preview:packet": "node scripts/preview-packet.mjs",
+    "generate:issue": "node scripts/generate-issue.mjs"
   },
   "dependencies": {
     "input-switch-polyfill": "^1.0.4",
