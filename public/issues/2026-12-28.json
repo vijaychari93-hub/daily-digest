@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-28",
+  "publishedAt": "2026-12-28T05:00:00+11:00",
+  "slug": "engawa-threshold-liminal-space",
+  "title": "Between Two Worlds: The Architecture of the Engawa",
+  "subtitle": "How a simple wooden veranda creates a climate-controlled buffer and a psychological bridge between home and nature.",
+  "briefing": {
+    "hook": "Have you ever sat on a porch that felt like it was part of the living room, yet part of the garden? In Japanese homes, this middle space isn't just a hallway; it is a climate tool and a social threshold. Today, we explore how the engawa manages light and human connection through geometry.",
+    "whyItMatters": "Understanding these buffer zones reveals how we can design spaces that feel open to nature without losing indoor comfort.",
+    "keyTerms": [
+      {
+        "term": "Engawa",
+        "plain": "A wooden strip of flooring typically running outside the sliding doors of a Japanese house."
+      },
+      {
+        "term": "Shakkei",
+        "plain": "The concept of 'borrowed scenery,' where the architecture frames the garden as part of the interior."
+      },
+      {
+        "term": "Sudare",
+        "plain": "Traditional bamboo screens used to modulate light, heat, and privacy on the veranda."
+      }
+    ]
+  },
+  "estimatedMinutes": 7,
+  "rotation": {
+    "tier": "anchor",
+    "primaryCluster": "japanese-architecture",
+    "tags": [
+      "spatial-design",
+      "sustainable-cooling",
+      "traditional-homes",
+      "liminality"
+    ]
+  },
+  "levers": {
+    "title": "The Threshold Simulator",
+    "prompt": "Manipulate the dimensions and barriers of your engawa to balance summer cooling against winter sun-soaking.",
+    "systemLabel": "Environmental Buffer Dynamics",
+    "controls": [
+      {
+        "id": "eaveDepth",
+        "type": "slider",
+        "label": "Overhanging Eave Depth",
+        "unit": "cm",
+        "min": 50,
+        "max": 250,
+        "step": 10,
+        "defaultValue": 120,
+        "lowLabel": "Shallow",
+        "highLabel": "Deep",
+        "effectSummary": "Deeper eaves block high summer sun but allow low winter sun to warm the interior."
+      },
+      {
+        "id": "doorPosition",
+        "type": "toggle",
+        "label": "Sliding Doors (Amado)",
+        "defaultValue": true,
+        "offLabel": "Open",
+        "onLabel": "Closed",
+        "effectSummary": "Opening the doors creates a seamless wind path, while closing them creates a pocket of insulating air."
+      },
+      {
+        "id": "verandaWidth",
+        "type": "slider",
+        "label": "Engawa Width",
+        "unit": "cm",
+        "min": 45,
+        "max": 180,
+        "step": 15,
+        "defaultValue": 90,
+        "lowLabel": "Narrow",
+        "highLabel": "Wide",
+        "effectSummary": "A wider engawa serves as a living space; narrow ones act as simple circulation paths."
+      }
+    ],
+    "presets": [
+      {
+        "id": "summer-breeze",
+        "label": "Summer Ventilation",
+        "description": "Maximum airflow with deep shade to prevent the house from turning into an oven.",
+        "values": {
+          "eaveDepth": 200,
+          "doorPosition": false,
+          "verandaWidth": 120
+        }
+      },
+      {
+        "id": "winter-solarium",
+        "label": "Winter Sun-Trap",
+        "description": "Optimized to catch the low sun and trap heat against the inner paper screens.",
+        "values": {
+          "eaveDepth": 90,
+          "doorPosition": true,
+          "verandaWidth": 90
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "thermalStability",
+        "label": "Thermal Comfort",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "decimals": 0,
+        "idealRange": [
+          70,
+          90
+        ],
+        "baseValue": 50,
+        "weights": {
+          "eaveDepth": 0.3,
+          "doorPosition": 20,
+          "verandaWidth": -0.1
+        },
+        "description": "The ability of the space to maintain a comfortable temperature regardless of external weather."
+      },
+      {
+        "id": "gardenConnection",
+        "label": "Nature Integration",
+        "unit": "/10",
+        "min": 0,
+        "max": 10,
+        "decimals": 1,
+        "idealRange": [
+          8,
+          10
+        ],
+        "baseValue": 5,
+        "weights": {
+          "doorPosition": -4,
+          "verandaWidth": 0.03,
+          "eaveDepth": 0.01
+        },
+        "description": "A measure of how much the garden feels like a continuation of the living floor."
+      }
+    ],
+    "regimes": [
+      {
+        "id": "liminal-living",
+        "metricId": "gardenConnection",
+        "label": "Inside-Outside Blur",
+        "status": "optimal",
+        "min": 8,
+        "max": 10,
+        "insight": "The boundary between the home and the world disappears, creating a meditative environment.",
+        "cue": "You can smell the rain and see the moss without getting wet."
+      },
+      {
+        "id": "thermal-leak",
+        "metricId": "thermalStability",
+        "label": "Energy Loss",
+        "status": "caution",
+        "min": 0,
+        "max": 40,
+        "insight": "Without the buffer of closed doors or deep eaves, the house loses heat rapidly in winter.",
+        "cue": "The floor feels icy and the breeze is no longer refreshing."
+      }
+    ],
+    "causalLinks": [
+      {
+        "fromControlId": "eaveDepth",
+        "toOutputId": "thermalStability",
+        "polarity": "positive",
+        "mechanism": "Shadows cast by the eaves prevent the thermal mass of the floor from overheating."
+      },
+      {
+        "fromControlId": "doorPosition",
+        "toOutputId": "gardenConnection",
+        "polarity": "negative",
+        "mechanism": "Physical barriers, even glass ones, break the auditory and olfactory link to the garden."
+      }
+    ]
+  },
+  "caseStudy": {
+    "title": "The Kyoto Machiya Buffer",
+    "context": "Traditional Kyoto townhouses are long and narrow, often called 'eel's beds.' Because they are packed together, they cannot have side windows. The engawa becomes the primary tool for bringing light and air into the dark center of the home via a small internal garden.",
+    "constraint": {
+      "label": "Privacy-Ventilation Paradox",
+      "statement": "The home must remain open for airflow in humid summers while blocking the view from neighbors in a dense urban grid.",
+      "metric": "85% humidity vs 2-meter neighbor proximity"
+    },
+    "callouts": [
+      {
+        "heading": "The Tsuboniwa",
+        "detail": "A tiny courtyard garden that works with the engawa to create a 'chimney effect' for cooling air."
+      },
+      {
+        "heading": "Visual Layering",
+        "detail": "Using translucent shoji paper screens inside the engawa allows light in while maintaining total privacy."
+      },
+      {
+        "heading": "The Soaking Effect",
+        "detail": "In winter, the dark wood of the engawa absorbs sun during the day, radiating heat at night."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "gain": "Opening the engawa fully provides essential cooling during Kyoto's stifling summers.",
+        "cost": "It exposes the interior to insects and dust, requiring constant maintenance of the wood."
+      },
+      {
+        "gain": "A deep veranda protects the structure's timber pillars from rotting in the rain.",
+        "cost": "It can make the innermost rooms of the house too dark during the gloomy winter months."
+      }
+    ],
+    "takeaway": "The engawa isn't just a floor; it's a dynamic climate valve that adjusts the home's relationship with the environment."
+  },
+  "predictions": [
+    {
+      "id": "pred-winter-heating",
+      "kind": "multiple-choice",
+      "question": "If an engawa's eaves are calculated correctly, how does the sun interact with the house during the winter solstice?",
+      "hint": "The sun is much lower in the sky during winter.",
+      "options": [
+        {
+          "id": "a",
+          "label": "The eaves block the sun entirely to keep the house cool."
+        },
+        {
+          "id": "b",
+          "label": "The low sun shines under the eaves, hitting the floor to warm the home."
+        },
+        {
+          "id": "c",
+          "label": "The sun reflects off the roof and misses the engawa entirely."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Japanese architects used the changing angle of the sun to their advantage. Deep eaves block the high, hot summer sun, but allow the low winter sun to penetrate deep into the room, heating the thermal mass of the floor naturally."
+    },
+    {
+      "id": "pred-standard-width",
+      "kind": "numeric-range",
+      "question": "In centimeters, what is the standard width of a traditional 'kure-en' (the most common type of engawa)?",
+      "hint": "It is based on the 'shaku' measurement, roughly the width of a person sitting.",
+      "unit": "cm",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "correctValue": 90,
+      "tolerance": 15,
+      "explanation": "The standard width is usually 3 shaku, which is approximately 91 centimeters. This is wide enough for a person to sit comfortably or for two people to pass each other sideways."
+    }
+  ],
+  "wordOfTheDay": {
+    "word": "liminal",
+    "ipa": "/ˈlɪmɪnl/",
+    "pronunciation": "lim-uh-nul",
+    "partOfSpeech": "adjective",
+    "definition": "Relating to a transitional or initial stage of a process; occupying a position at, or on both sides of, a boundary or threshold.",
+    "etymology": "From the Latin 'limen', meaning 'threshold'.",
+    "registerNote": "Common in architectural and psychological contexts to describe spaces that are 'neither here nor there'.",
+    "example": "The engawa is a liminal space, serving as the delicate bridge between the private interior and the public garden.",
+    "thematicTieIn": "In Japanese architecture, the goal isn't always to separate 'inside' and 'outside' with a hard wall, but to create a liminal zone where the two can coexist."
+  }
+}

@@ -1,15 +1,37 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-27T05:00:00+11:00",
+  "generatedAt": "2026-12-28T05:00:00+11:00",
   "timezone": "Australia/Sydney",
   "dropTimeLocal": "05:00",
-  "issueCount": 4,
+  "issueCount": 5,
   "rotationSummary": {
-    "anchor": 2,
+    "anchor": 3,
     "bridge": 1,
     "wildcard": 1
   },
   "issues": [
+    {
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T05:00:00+11:00",
+      "slug": "engawa-threshold-liminal-space",
+      "title": "Between Two Worlds: The Architecture of the Engawa",
+      "subtitle": "How a simple wooden veranda creates a climate-controlled buffer and a psychological bridge between home and nature.",
+      "estimatedMinutes": 7,
+      "tier": "anchor",
+      "primaryCluster": "japanese-architecture",
+      "tags": [
+        "spatial-design",
+        "sustainable-cooling",
+        "traditional-homes",
+        "liminality"
+      ],
+      "wordOfTheDay": {
+        "word": "liminal",
+        "partOfSpeech": "adjective",
+        "definition": "Relating to a transitional or initial stage of a process; occupying a position at, or on both sides of, a boundary or threshold."
+      },
+      "path": "issues/2026-12-28.json"
+    },
     {
       "date": "2026-12-27",
       "publishedAt": "2026-12-27T05:00:00+11:00",
