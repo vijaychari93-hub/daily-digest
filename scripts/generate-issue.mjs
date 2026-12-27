@@ -9,8 +9,9 @@ import { pickRotation, sydneyToday } from './lib/rotation.mjs';
 import { ingestIssueObject } from './ingest-issue.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-const MAX_ATTEMPTS = 3;
+// Tried in order, one per attempt, so one overloaded model can't block the day's issue.
+const MODELS = (process.env.GEMINI_MODELS || 'gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash').split(',');
+const MAX_ATTEMPTS = 4;
 
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes(n);
@@ -75,13 +76,14 @@ ${example}
 ${previousErrors ? `\nYOUR PREVIOUS ATTEMPT FAILED VALIDATION. Fix all of these and return the full corrected JSON:\n- ${previousErrors.join('\n- ')}\n` : ''}`;
 }
 
-async function callGemini(prompt) {
+async function callGemini(prompt, model) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set.');
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: 'POST',
+      signal: AbortSignal.timeout(150_000),
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -103,10 +105,11 @@ if (flag('--print-prompt')) {
 
 let errors = null;
 for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-  console.log(`Attempt ${attempt}/${MAX_ATTEMPTS} (${MODEL}, ${JSON.stringify(rotation)})`);
+  const model = MODELS[(attempt - 1) % MODELS.length];
+  console.log(`Attempt ${attempt}/${MAX_ATTEMPTS} (${model}, ${JSON.stringify(rotation)})`);
   let issue;
   try {
-    issue = JSON.parse(await callGemini(buildPrompt(errors)));
+    issue = JSON.parse(await callGemini(buildPrompt(errors), model));
   } catch (e) {
     errors = [`Output was not usable JSON or the API failed: ${e.message}`];
     console.error(errors[0]);
