@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-27",
+  "publishedAt": "2026-12-27T05:00:00+11:00",
+  "slug": "hip-rotation-squat-pocket",
+  "title": "Finding Your Squat Pocket: Hip Rotation & Pelvic Stability",
+  "subtitle": "Why your feet naturally turn out when you go low, and how deep you can go before your back rounds.",
+  "briefing": {
+    "hook": "Ever felt a sharp pinch in the front of your hip during a deep squat, or noticed your lower back rounds like a frightened cat at the bottom? It is rarely just a weak back. It is often a mismatch between your anatomy and your stance. Today, we will find your unique squat pocket by adjusting how your thigh bones rotate.",
+    "whyItMatters": "Squatting to your body's specific limits prevents injury and builds power without the pinch.",
+    "keyTerms": [
+      {
+        "term": "Internal Rotation",
+        "plain": "Rotating the thigh bone inward toward the midline of your body."
+      },
+      {
+        "term": "Butt Wink",
+        "plain": "When the pelvis tilts backward at the bottom of a squat, rounding the lower back."
+      },
+      {
+        "term": "Impingement",
+        "plain": "A physical 'pinch' where the thigh bone meets the edge of the hip socket."
+      }
+    ]
+  },
+  "estimatedMinutes": 7,
+  "rotation": {
+    "tier": "anchor",
+    "primaryCluster": "strength-mobility",
+    "tags": [
+      "biomechanics",
+      "squat-mechanics",
+      "hip-mobility",
+      "pelvic-stability"
+    ]
+  },
+  "levers": {
+    "title": "Squat Geometry Lab",
+    "prompt": "Adjust your stance width, toe angle, and torso lean to maximize depth while minimizing lower back stress and hip pinching.",
+    "systemLabel": "Hip-Pelvis Kinematics",
+    "controls": [
+      {
+        "id": "stanceWidth",
+        "type": "slider",
+        "label": "Stance Width",
+        "unit": "cm",
+        "min": 25,
+        "max": 75,
+        "step": 5,
+        "defaultValue": 45,
+        "lowLabel": "Narrow",
+        "highLabel": "Wide",
+        "effectSummary": "Wider stances provide more room for the pelvis to sit between the thighs."
+      },
+      {
+        "id": "toeFlare",
+        "type": "slider",
+        "label": "Toe Flare",
+        "unit": "deg",
+        "min": 0,
+        "max": 45,
+        "step": 5,
+        "defaultValue": 15,
+        "lowLabel": "Parallel",
+        "highLabel": "Ducked",
+        "effectSummary": "Turning toes out helps clear the femoral neck from the front of the hip socket."
+      },
+      {
+        "id": "torsoLean",
+        "type": "slider",
+        "label": "Torso Lean",
+        "unit": "deg",
+        "min": 0,
+        "max": 60,
+        "step": 5,
+        "defaultValue": 20,
+        "lowLabel": "Upright",
+        "highLabel": "Bent Over",
+        "effectSummary": "Leaning forward shifts the load to the glutes but increases lower back tension."
+      },
+      {
+        "id": "activeBracing",
+        "type": "toggle",
+        "label": "Core Bracing",
+        "defaultValue": true,
+        "offLabel": "Relaxed",
+        "onLabel": "Braced",
+        "effectSummary": "Stiffening the midsection stabilizes the pelvis against premature tilting."
+      }
+    ],
+    "presets": [
+      {
+        "id": "powerlifter-wide",
+        "label": "Wide Power Stance",
+        "description": "Maximizes weight capacity by using a wide base and significant toe flare.",
+        "values": {
+          "stanceWidth": 65,
+          "toeFlare": 35,
+          "torsoLean": 45,
+          "activeBracing": true
+        }
+      },
+      {
+        "id": "olympic-upright",
+        "label": "Upright High-Bar",
+        "description": "Focuses on quad development with a narrow stance and very upright torso.",
+        "values": {
+          "stanceWidth": 40,
+          "toeFlare": 10,
+          "torsoLean": 10,
+          "activeBracing": true
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "safeDepth",
+        "label": "Available Depth",
+        "unit": "cm",
+        "min": 20,
+        "max": 100,
+        "decimals": 0,
+        "idealRange": [
+          70,
+          95
+        ],
+        "baseValue": 60,
+        "weights": {
+          "stanceWidth": 0.4,
+          "toeFlare": 0.5,
+          "torsoLean": -0.2
+        },
+        "description": "How deep you can squat before the back rounds or hips pinch."
+      },
+      {
+        "id": "lumbarStress",
+        "label": "Lower Back Stress",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "decimals": 0,
+        "idealRange": [
+          10,
+          40
+        ],
+        "baseValue": 30,
+        "weights": {
+          "torsoLean": 1.2,
+          "activeBracing": -35,
+          "toeFlare": -0.1
+        },
+        "description": "Relative pressure on the spinal discs due to lean and pelvic tilt."
+      }
+    ],
+    "regimes": [
+      {
+        "id": "optimal-pocket",
+        "metricId": "safeDepth",
+        "label": "Structural Sweet Spot",
+        "status": "optimal",
+        "min": 70,
+        "max": 100,
+        "insight": "Your stance matches your hip socket orientation, allowing deep range without bony blocks.",
+        "cue": "Feels like sitting 'into' your hips rather than 'on top' of them."
+      },
+      {
+        "id": "bony-block",
+        "metricId": "safeDepth",
+        "label": "Early Impingement",
+        "status": "caution",
+        "min": 20,
+        "max": 69,
+        "insight": "Your thigh bones are hitting the pelvic rim too early, likely due to a stance that is too narrow.",
+        "cue": "A sharp, 'bony' pinch or pressure in the very front of the hip crease."
+      }
+    ],
+    "causalLinks": [
+      {
+        "fromControlId": "toeFlare",
+        "toOutputId": "safeDepth",
+        "polarity": "positive",
+        "mechanism": "External rotation moves the thigh bone away from the pelvic rim."
+      },
+      {
+        "fromControlId": "torsoLean",
+        "toOutputId": "lumbarStress",
+        "polarity": "positive",
+        "mechanism": "Increased lever arm on the spine requires more muscular effort to hold."
+      }
+    ]
+  },
+  "caseStudy": {
+    "title": "The Long-Femur Paradox",
+    "context": "Tall lifters with long thigh bones often struggle to stay upright. If they try to squat with feet close together and toes forward, they either fall backward or their lower back rounds significantly before they reach parallel depth.",
+    "constraint": {
+      "label": "Leverage Disadvantage",
+      "statement": "The long femur acts as a massive lever, pushing the center of mass far behind the mid-foot.",
+      "metric": "Femur-to-Torso ratio > 0.30"
+    },
+    "callouts": [
+      {
+        "heading": "The Width Solution",
+        "detail": "Widening the stance effectively 'shortens' the femur's forward reach, keeping the balance over the mid-foot."
+      },
+      {
+        "heading": "Ankle Mobility Trap",
+        "detail": "Often blamed for poor depth, the real culprit is often the hip hitting its structural limit too early."
+      },
+      {
+        "heading": "Toe Flare Clearance",
+        "detail": "Adding 15 degrees of flare can increase available depth by up to 4 inches for deep-socketed hips."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "gain": "A wider stance allows long-limbed people to hit depth without their back rounding.",
+        "cost": "It requires significantly more adductor (inner thigh) flexibility to keep knees from caving."
+      },
+      {
+        "gain": "Turning toes out clears the hip pinch and allows for a more 'natural' descent.",
+        "cost": "Excessive flare can reduce foot stability and arch tension if the knees don't follow the toes."
+      }
+    ],
+    "takeaway": "Don't force a narrow, toes-forward stance if your bones aren't built for it; adjust your base to fit your skeleton."
+  },
+  "predictions": [
+    {
+      "id": "pred-butt-wink",
+      "kind": "multiple-choice",
+      "question": "What is the primary cause of a 'butt wink' (pelvic tilt) at the bottom of a squat when flexibility isn't the issue?",
+      "hint": "Think about what happens when two bones can't move past each other.",
+      "options": [
+        {
+          "id": "a",
+          "label": "The thigh bone hits the hip socket rim, forcing the pelvis to tilt to go lower."
+        },
+        {
+          "id": "b",
+          "label": "The calves are too strong and pull the shins forward too fast."
+        },
+        {
+          "id": "c",
+          "label": "The person is exhaling too hard, causing the diaphragm to collapse."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "When the top of the thigh bone meets the rim of the hip socket, the only way to go lower is to tilt the entire pelvis. This 'butt wink' rounds the lower back, shifting the load from your strong legs to your sensitive spinal discs."
+    },
+    {
+      "id": "pred-toe-angle",
+      "kind": "numeric-range",
+      "question": "In degrees, what is the most common 'toe out' flare recommended to help lifters clear their hip sockets and hit depth comfortably?",
+      "hint": "Between perfectly parallel and a full 45-degree duck walk.",
+      "unit": "degrees",
+      "min": 0,
+      "max": 45,
+      "step": 5,
+      "correctValue": 20,
+      "tolerance": 10,
+      "explanation": "While 'feet forward' is often taught, most human hip sockets are angled slightly outward. A toe out of 15 to 30 degrees allows the hip joint to stay centered, maximizing depth without the bones bumping into each other."
+    },
+    {
+      "id": "pred-pinch-fix",
+      "kind": "multiple-choice",
+      "question": "If you feel a 'pinch' in the front of your hip crease at the bottom of a squat, what is the most immediate mechanical fix?",
+      "hint": "You need to create more space for the thigh bone.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Move your feet closer together and point toes straight ahead."
+        },
+        {
+          "id": "b",
+          "label": "Widen your stance and turn your toes out slightly."
+        },
+        {
+          "id": "c",
+          "label": "Stop squatting and only do leg extensions."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A pinch is usually bone-on-bone contact. Widening your stance or turning your toes out changes the angle of entry for the thigh bone, creating more 'room' in the joint and immediately relieving that front-of-hip pressure."
+    }
+  ],
+  "wordOfTheDay": {
+    "word": "lithe",
+    "ipa": "/laɪð/",
+    "pronunciation": "lythe",
+    "partOfSpeech": "adjective",
+    "definition": "Thin, supple, and graceful; moving with ease and flexibility.",
+    "etymology": "From Old English līthe, meaning 'soft, mild, or gentle', originating from a Germanic root.",
+    "registerNote": "Often used in literary or athletic contexts to describe movements that appear effortless and fluid.",
+    "example": "After months of mobility work to find his squat pocket, his movement became lithe and powerful.",
+    "thematicTieIn": "Being lithe isn't just about stretching muscles; it is about understanding your skeletal geometry so you can move without internal resistance."
+  }
+}

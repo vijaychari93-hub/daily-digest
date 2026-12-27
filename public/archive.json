@@ -1,15 +1,37 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-20T05:00:00+11:00",
+  "generatedAt": "2026-12-27T05:00:00+11:00",
   "timezone": "Australia/Sydney",
   "dropTimeLocal": "05:00",
-  "issueCount": 3,
+  "issueCount": 4,
   "rotationSummary": {
-    "anchor": 1,
+    "anchor": 2,
     "bridge": 1,
     "wildcard": 1
   },
   "issues": [
+    {
+      "date": "2026-12-27",
+      "publishedAt": "2026-12-27T05:00:00+11:00",
+      "slug": "hip-rotation-squat-pocket",
+      "title": "Finding Your Squat Pocket: Hip Rotation & Pelvic Stability",
+      "subtitle": "Why your feet naturally turn out when you go low, and how deep you can go before your back rounds.",
+      "estimatedMinutes": 7,
+      "tier": "anchor",
+      "primaryCluster": "strength-mobility",
+      "tags": [
+        "biomechanics",
+        "squat-mechanics",
+        "hip-mobility",
+        "pelvic-stability"
+      ],
+      "wordOfTheDay": {
+        "word": "lithe",
+        "partOfSpeech": "adjective",
+        "definition": "Thin, supple, and graceful; moving with ease and flexibility."
+      },
+      "path": "issues/2026-12-27.json"
+    },
     {
       "date": "2026-12-20",
       "publishedAt": "2026-12-20T05:00:00+11:00",
