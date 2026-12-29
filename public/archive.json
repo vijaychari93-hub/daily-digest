@@ -1,15 +1,37 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T05:00:00+11:00",
+  "generatedAt": "2026-12-29T05:00:00+11:00",
   "timezone": "Australia/Sydney",
   "dropTimeLocal": "05:00",
-  "issueCount": 5,
+  "issueCount": 6,
   "rotationSummary": {
-    "anchor": 3,
+    "anchor": 4,
     "bridge": 1,
     "wildcard": 1
   },
   "issues": [
+    {
+      "date": "2026-12-29",
+      "publishedAt": "2026-12-29T05:00:00+11:00",
+      "slug": "gain-vs-volume-the-sweet-spot",
+      "title": "Finding the Sweet Spot: The Mystery of Gain vs. Volume",
+      "subtitle": "Why turning up your 'Gain' changes the texture of the sound, while 'Volume' just changes the loudness.",
+      "estimatedMinutes": 6,
+      "tier": "anchor",
+      "primaryCluster": "guitar-tone",
+      "tags": [
+        "signal-chain",
+        "audio-physics",
+        "music-theory",
+        "amplifier-design"
+      ],
+      "wordOfTheDay": {
+        "word": "timbre",
+        "partOfSpeech": "noun",
+        "definition": "The character or quality of a musical sound as distinct from its pitch and intensity."
+      },
+      "path": "issues/2026-12-29.json"
+    },
     {
       "date": "2026-12-28",
       "publishedAt": "2026-12-28T05:00:00+11:00",
