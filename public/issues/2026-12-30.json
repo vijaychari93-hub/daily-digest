@@ -1,0 +1,268 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-30",
+  "publishedAt": "2026-12-30T05:00:00+11:00",
+  "slug": "thermal-velocity-extraction-heat",
+  "title": "The Heat Dial: Thermal Velocity in Your Cup",
+  "subtitle": "Why water temperature is the 'gas pedal' for coffee flavor, and how to steer clear of the bitter ditch.",
+  "briefing": {
+    "hook": "Ever had a cup of coffee that tasted like burnt toast one day and sour lemon the next? Even with the same beans, the heat of your water acts like a gas pedal for flavor. Water temperature unlocks different chemicals at different speeds, turning your morning ritual into a precision chemistry experiment.",
+    "whyItMatters": "Mastering temperature allows you to rescue a 'bad' bag of beans by highlighting sweetness and hiding unwanted bitterness.",
+    "keyTerms": [
+      {
+        "term": "Solubility",
+        "plain": "The ease with which coffee solids (flavor, oils, caffeine) dissolve into the water."
+      },
+      {
+        "term": "Extraction Yield",
+        "plain": "The percentage of the dry coffee grounds that actually ends up in your final drink."
+      },
+      {
+        "term": "Astringency",
+        "plain": "That dry, puckering sensation on the tongue caused by over-extracting heavy plant fibers."
+      }
+    ]
+  },
+  "estimatedMinutes": 7,
+  "rotation": {
+    "tier": "anchor",
+    "primaryCluster": "coffee-extraction",
+    "tags": [
+      "thermodynamics",
+      "sensory-science",
+      "home-brewing",
+      "chemistry"
+    ]
+  },
+  "levers": {
+    "title": "The Extraction Velocity Lab",
+    "prompt": "Balance the temperature and grind to find the 'Sweet Spot' without hitting the bitter ceiling.",
+    "systemLabel": "Thermodynamic Extraction Model",
+    "controls": [
+      {
+        "id": "waterTemp",
+        "type": "slider",
+        "label": "Water Temperature",
+        "unit": "°C",
+        "min": 80,
+        "max": 100,
+        "step": 1,
+        "defaultValue": 93,
+        "lowLabel": "Cool",
+        "highLabel": "Boiling",
+        "effectSummary": "Higher heat increases the speed at which acids and sugars dissolve into the water."
+      },
+      {
+        "id": "grindSize",
+        "type": "slider",
+        "label": "Grind Setting",
+        "unit": "μm",
+        "min": 200,
+        "max": 1000,
+        "step": 50,
+        "defaultValue": 600,
+        "lowLabel": "Fine",
+        "highLabel": "Coarse",
+        "effectSummary": "Finer grinds increase surface area, making it easier for heat to pull out flavor."
+      },
+      {
+        "id": "stirring",
+        "type": "toggle",
+        "label": "Agitation (Stirring)",
+        "defaultValue": false,
+        "offLabel": "Still",
+        "onLabel": "Active",
+        "effectSummary": "Stirring physically knocks more solids off the grounds, accelerating extraction further."
+      }
+    ],
+    "presets": [
+      {
+        "id": "dark-roast-save",
+        "label": "The Dark Roast Rescue",
+        "description": "Lower heat to prevent the bitter, smoky oils of dark beans from dominating the cup.",
+        "values": {
+          "waterTemp": 85,
+          "grindSize": 750,
+          "stirring": false
+        }
+      },
+      {
+        "id": "light-roast-sparkle",
+        "label": "Light Roast Sparkle",
+        "description": "High heat is needed to penetrate the dense structure of lightly roasted, acidic beans.",
+        "values": {
+          "waterTemp": 97,
+          "grindSize": 450,
+          "stirring": true
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "yieldPct",
+        "label": "Extraction Yield",
+        "unit": "%",
+        "min": 14,
+        "max": 26,
+        "decimals": 1,
+        "idealRange": [
+          18,
+          22
+        ],
+        "baseValue": 20,
+        "weights": {
+          "waterTemp": 0.15,
+          "grindSize": -0.02,
+          "stirring": 2
+        },
+        "description": "The amount of coffee flavor pulled from the beans; 20% is the gold standard."
+      },
+      {
+        "id": "flavorProfile",
+        "label": "Sweetness Score",
+        "unit": "pts",
+        "min": 0,
+        "max": 100,
+        "decimals": 0,
+        "idealRange": [
+          75,
+          95
+        ],
+        "baseValue": 50,
+        "weights": {
+          "waterTemp": 0.8,
+          "grindSize": -0.1
+        },
+        "description": "A measure of balanced sugars versus harsh bitterness or sour acids."
+      }
+    ],
+    "regimes": [
+      {
+        "id": "under-extracted",
+        "metricId": "yieldPct",
+        "label": "Sour & Weak",
+        "status": "caution",
+        "min": 0,
+        "max": 17.9,
+        "insight": "The water was too cool or the grind too coarse to reach the sweet sugars.",
+        "cue": "The coffee tastes salty or like green grass; the finish disappears instantly."
+      },
+      {
+        "id": "sweet-spot",
+        "metricId": "yieldPct",
+        "label": "Balanced Sweetness",
+        "status": "optimal",
+        "min": 18,
+        "max": 22,
+        "insight": "The perfect window where acidity, sweetness, and body are in harmony.",
+        "cue": "A pleasant, lingering sweetness like caramel or ripe fruit."
+      },
+      {
+        "id": "over-extracted",
+        "metricId": "yieldPct",
+        "label": "Bitter & Dry",
+        "status": "extreme",
+        "min": 22.1,
+        "max": 100,
+        "insight": "Excessive heat or time has dissolved the woody, bitter cellulose of the bean.",
+        "cue": "The back of your tongue feels dry, like drinking over-steeped black tea."
+      }
+    ],
+    "causalLinks": [
+      {
+        "fromControlId": "waterTemp",
+        "toOutputId": "yieldPct",
+        "polarity": "positive",
+        "mechanism": "Increased kinetic energy allows water to dissolve complex organic molecules faster."
+      },
+      {
+        "fromControlId": "grindSize",
+        "toOutputId": "yieldPct",
+        "polarity": "negative",
+        "mechanism": "Larger particles have less surface area, slowing the water's ability to reach the core."
+      }
+    ]
+  },
+  "caseStudy": {
+    "title": "The High-Altitude Pour-Over",
+    "context": "You are camping at 3,000 meters. Because of lower air pressure, water boils at 90°C instead of 100°C. Your usual recipe, designed for sea level, suddenly produces a thin, sour cup.",
+    "constraint": {
+      "label": "The 90-Degree Ceiling",
+      "statement": "The physical environment prevents water from getting hotter than 90°C, limiting extraction speed.",
+      "metric": "Max Temperature"
+    },
+    "callouts": [
+      {
+        "heading": "Thermal Loss",
+        "detail": "Cold mountain air and gear steal heat quickly, dropping your effective brew temp even lower."
+      },
+      {
+        "heading": "Grind Compensation",
+        "detail": "To offset the 'slow' water, you must grind significantly finer to expose more surface area."
+      },
+      {
+        "heading": "Contact Time",
+        "detail": "By slowing the flow of water, you give the cooler molecules more time to work."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "gain": "Grinding finer recovers the lost sweetness and body caused by lower temperatures.",
+        "cost": "The filter may clog, leading to 'channelling' where water creates holes in the coffee bed."
+      },
+      {
+        "gain": "Extending brew time ensures caffeine and sugars are fully pulled from the beans.",
+        "cost": "The coffee may be lukewarm by the time the long brewing process is finished."
+      }
+    ],
+    "takeaway": "When one variable (heat) is capped, you must push others (grind and time) to maintain balance."
+  },
+  "predictions": [
+    {
+      "id": "temp-bitterness",
+      "kind": "multiple-choice",
+      "question": "If your coffee consistently tastes like 'burnt rubber,' which adjustment is most likely to fix the flavor?",
+      "hint": "Burnt rubber is a sign of extracting too much, too fast.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Increase the water temperature to 100°C."
+        },
+        {
+          "id": "b",
+          "label": "Decrease the water temperature to 88°C."
+        },
+        {
+          "id": "c",
+          "label": "Stir the coffee vigorously during the brew."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Lowering the temperature slows down the extraction of the heavy, bitter compounds that cause that 'burnt' flavor, especially in darker roasts."
+    },
+    {
+      "id": "ideal-range-temp",
+      "kind": "numeric-range",
+      "question": "What is the generally accepted 'ideal' temperature (in °C) for brewing most specialty coffees to maximize sweetness?",
+      "hint": "It is just below the boiling point.",
+      "unit": "°C",
+      "min": 85,
+      "max": 100,
+      "step": 1,
+      "correctValue": 94,
+      "tolerance": 2,
+      "explanation": "Most experts find the 92°C to 96°C range provides enough energy to extract sugars without immediately dissolving the bitter plant fibers."
+    }
+  ],
+  "wordOfTheDay": {
+    "word": "effervescent",
+    "ipa": "/ˌɛfərˈvɛsənt/",
+    "pronunciation": "ef-er-ves-ent",
+    "partOfSpeech": "adjective",
+    "definition": "Giving off bubbles; fizzy. Figuratively: vivacious, enthusiastic, or sparkling in character.",
+    "etymology": "From Latin 'effervescere', meaning 'to begin to boil' or 'to boil up.'",
+    "registerNote": "Common in both chemistry and sensory descriptions of high-quality, acidic beverages.",
+    "example": "The light-roast Kenyan coffee had an effervescent acidity that reminded the taster of sparkling grapefruit juice.",
+    "thematicTieIn": "In coffee, high brewing temperatures can create an effervescent mouthfeel by quickly releasing volatile acids and gases trapped in the beans."
+  }
+}

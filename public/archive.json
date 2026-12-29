@@ -1,15 +1,37 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-29T05:00:00+11:00",
+  "generatedAt": "2026-12-30T05:00:00+11:00",
   "timezone": "Australia/Sydney",
   "dropTimeLocal": "05:00",
-  "issueCount": 6,
+  "issueCount": 7,
   "rotationSummary": {
-    "anchor": 4,
+    "anchor": 5,
     "bridge": 1,
     "wildcard": 1
   },
   "issues": [
+    {
+      "date": "2026-12-30",
+      "publishedAt": "2026-12-30T05:00:00+11:00",
+      "slug": "thermal-velocity-extraction-heat",
+      "title": "The Heat Dial: Thermal Velocity in Your Cup",
+      "subtitle": "Why water temperature is the 'gas pedal' for coffee flavor, and how to steer clear of the bitter ditch.",
+      "estimatedMinutes": 7,
+      "tier": "anchor",
+      "primaryCluster": "coffee-extraction",
+      "tags": [
+        "thermodynamics",
+        "sensory-science",
+        "home-brewing",
+        "chemistry"
+      ],
+      "wordOfTheDay": {
+        "word": "effervescent",
+        "partOfSpeech": "adjective",
+        "definition": "Giving off bubbles; fizzy. Figuratively: vivacious, enthusiastic, or sparkling in character."
+      },
+      "path": "issues/2026-12-30.json"
+    },
     {
       "date": "2026-12-29",
       "publishedAt": "2026-12-29T05:00:00+11:00",
