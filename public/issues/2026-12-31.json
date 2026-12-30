@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-31",
+  "publishedAt": "2026-12-31T05:00:00+11:00",
+  "slug": "the-resistance-curve-pressure-and-flow",
+  "title": "The Resistance Curve: Pore Pressure & Joint Loading",
+  "subtitle": "How water moving through coffee and torque acting on a knee both rely on the physics of resistance to avoid a 'leak'.",
+  "briefing": {
+    "hook": "Whether you are pressing water through a tightly packed coffee puck or driving your feet into the floor during a heavy squat, you are managing a resistance curve. If the pressure spikes too fast or in the wrong place, the system 'leaks'—resulting in a sour, channeled espresso or a strained, overloaded knee joint.",
+    "whyItMatters": "Understanding how resistance shifts during a task helps you apply force more efficiently without breaking the system.",
+    "keyTerms": [
+      {
+        "term": "Pore Pressure",
+        "plain": "The internal pressure of fluid within a porous material like coffee grounds."
+      },
+      {
+        "term": "Channeling",
+        "plain": "When fluid finds a path of least resistance, bypassing the rest of the material."
+      },
+      {
+        "term": "Torque Curve",
+        "plain": "The way the physical demand on a joint changes throughout a range of motion."
+      }
+    ]
+  },
+  "estimatedMinutes": 7,
+  "rotation": {
+    "tier": "bridge",
+    "primaryCluster": "coffee-extraction",
+    "secondaryCluster": "strength-mobility",
+    "tags": [
+      "fluid-dynamics",
+      "biomechanics",
+      "pressure-profiling",
+      "load-management"
+    ]
+  },
+  "levers": {
+    "title": "The Resistance Profiler",
+    "prompt": "Adjust the density and speed of force to see how the 'puck' or the 'joint' handles the peak load.",
+    "systemLabel": "Resistance vs. Peak Stress",
+    "controls": [
+      {
+        "id": "compaction",
+        "type": "slider",
+        "label": "Material Density (Tamp/Tension)",
+        "unit": "%",
+        "min": 10,
+        "max": 100,
+        "step": 10,
+        "defaultValue": 70,
+        "lowLabel": "Loose",
+        "highLabel": "Max Density",
+        "effectSummary": "Higher density increases initial resistance but raises the risk of uneven 'blowouts' if water or force is applied too fast."
+      },
+      {
+        "id": "flowRate",
+        "type": "slider",
+        "label": "Application Speed",
+        "unit": "bar/s",
+        "min": 1,
+        "max": 9,
+        "step": 1,
+        "defaultValue": 4,
+        "lowLabel": "Gentle",
+        "highLabel": "Aggressive",
+        "effectSummary": "Fast force application (high flow) hits the material before it can stabilize, causing structural cracks."
+      },
+      {
+        "id": "preInfusion",
+        "type": "toggle",
+        "label": "Soft Start (Pre-Infusion)",
+        "defaultValue": true,
+        "offLabel": "Hard Start",
+        "onLabel": "Gradual Ramp",
+        "effectSummary": "A slow ramp-up allows the coffee puck to swell or muscles to engage before peak pressure hits."
+      }
+    ],
+    "presets": [
+      {
+        "id": "perfect-espresso",
+        "label": "The Golden Shot",
+        "description": "High density with a long pre-infusion for a perfectly even flow.",
+        "values": {
+          "compaction": 80,
+          "flowRate": 3,
+          "preInfusion": true
+        }
+      },
+      {
+        "id": "joint-shear",
+        "label": "The Knee Snap",
+        "description": "High velocity load on a loose structure leads to high peak stress.",
+        "values": {
+          "compaction": 30,
+          "flowRate": 9,
+          "preInfusion": false
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "evenness",
+        "label": "Flow Consistency",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "decimals": 0,
+        "idealRange": [
+          85,
+          100
+        ],
+        "baseValue": 50,
+        "weights": {
+          "compaction": 0.2,
+          "flowRate": -0.5,
+          "preInfusion": 0.6
+        },
+        "description": "How evenly the pressure is distributed across the entire surface area."
+      },
+      {
+        "id": "peakPressure",
+        "label": "Internal Stress Spike",
+        "unit": "PSI",
+        "min": 0,
+        "max": 150,
+        "decimals": 1,
+        "idealRange": [
+          40,
+          90
+        ],
+        "baseValue": 60,
+        "weights": {
+          "compaction": 0.5,
+          "flowRate": 0.8,
+          "preInfusion": -0.4
+        },
+        "description": "The highest point of localized pressure within the puck or joint capsule."
+      }
+    ],
+    "regimes": [
+      {
+        "id": "under-pressured",
+        "metricId": "peakPressure",
+        "label": "Mushy/Weak",
+        "status": "caution",
+        "min": 0,
+        "max": 39.9,
+        "insight": "Pressure is too low to extract flavor or stimulate muscle adaptation. The system is 'leaking' energy.",
+        "cue": "Watery coffee; movement feels floppy and disconnected."
+      },
+      {
+        "id": "ideal-resistance",
+        "metricId": "peakPressure",
+        "label": "The Sweet Spot",
+        "status": "optimal",
+        "min": 40,
+        "max": 90,
+        "insight": "The material is holding the load perfectly. Extraction is sweet; joints are stable and safe.",
+        "cue": "Rich, syrupy espresso; movement feels 'locked in' and controlled."
+      },
+      {
+        "id": "blowout-zone",
+        "metricId": "peakPressure",
+        "label": "Critical Failure",
+        "status": "extreme",
+        "min": 90.1,
+        "max": 150,
+        "insight": "Localized pressure is too high. The coffee puck cracks; the joint suffers shear stress.",
+        "cue": "Bitter channeling; sharp joint pain or 'jolts' during the lift."
+      }
+    ],
+    "causalLinks": [
+      {
+        "fromControlId": "preInfusion",
+        "toOutputId": "evenness",
+        "polarity": "positive",
+        "mechanism": "Gradual wetting/loading allows the structure to settle before the heavy hit."
+      },
+      {
+        "fromControlId": "flowRate",
+        "toOutputId": "peakPressure",
+        "polarity": "positive",
+        "mechanism": "Fluid or mechanical force applied rapidly creates a shockwave effect."
+      }
+    ]
+  },
+  "caseStudy": {
+    "title": "The Espresso 'Puck' vs. The Knee 'Cap'",
+    "context": "In a 9-bar espresso shot, water exerts 130 lbs of force on a small disc of coffee. In a heavy squat, the patella exerts hundreds of pounds of force on the femoral groove. Both use 'pre-loading' to survive.",
+    "constraint": {
+      "label": "The Yield Point",
+      "statement": "If the material is not evenly packed, the force will concentrate on a single point and cause structural failure.",
+      "metric": "130 lbs / 58mm area"
+    },
+    "callouts": [
+      {
+        "heading": "The Pre-Infusion Trick",
+        "detail": "Wetting coffee at low pressure for 5 seconds makes the puck swell, sealing any tiny cracks before the 9-bar hit."
+      },
+      {
+        "heading": "Bracing the Core",
+        "detail": "Taking a breath and 'setting' your muscles (intra-abdominal pressure) is the body's version of pre-infusion for the spine."
+      },
+      {
+        "heading": "Visualizing the Flow",
+        "detail": "A bottomless portafilter shows 'spurts' when channeling occurs—exactly like a joint 'giving way' during a heavy lift."
+      }
+    ],
+    "tradeoffs": [
+      {
+        "gain": "Fine grinds and deep squats provide the most 'work' and highest reward (flavor/strength).",
+        "cost": "They require the most perfect technique to avoid catastrophic failure (channeling/injury)."
+      },
+      {
+        "gain": "A 'soft' setup with coarse grinds or shallow movement is very safe.",
+        "cost": "The results are often weak, thin, and provide little long-term benefit."
+      }
+    ],
+    "takeaway": "Don't just apply force; manage the ramp. A gradual start and even density are the keys to handling high-pressure environments."
+  },
+  "predictions": [
+    {
+      "id": "pred-tamp-pressure",
+      "kind": "numeric-range",
+      "question": "What is the standard 'tamping pressure' in kilograms beyond which most coffee experts agree you gain no further puck density?",
+      "hint": "It is surprisingly low—about the weight of a medium-sized dog.",
+      "unit": "kg",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "correctValue": 15,
+      "tolerance": 3,
+      "explanation": "Research shows that once you reach roughly 15kg (30lbs) of force, the coffee particles are fully compressed. Pushing harder only strains your wrist without changing the shot's flow."
+    },
+    {
+      "id": "pred-channeling-sour",
+      "kind": "multiple-choice",
+      "question": "Why does a channeled espresso shot often taste both sour and bitter at the same time?",
+      "hint": "Think about where the water is going—and where it isn't.",
+      "options": [
+        {
+          "id": "a",
+          "label": "The water is too hot for the coffee."
+        },
+        {
+          "id": "b",
+          "label": "The 'hole' over-extracts (bitter) while the rest stays dry (sour)."
+        },
+        {
+          "id": "c",
+          "label": "The metal of the basket reacts with the water pressure."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "In a channel, too much water flows through one crack, over-extracting it (bitterness). Meanwhile, the bypass means the rest of the coffee is under-extracted (sourness), creating a 'jagged' flavor profile."
+    }
+  ],
+  "wordOfTheDay": {
+    "word": "viscoelastic",
+    "ipa": "/ˌvɪskoʊɪˈlæstɪk/",
+    "pronunciation": "viss-koh-ee-LAS-tik",
+    "partOfSpeech": "adjective",
+    "definition": "Describing a material that exhibits both viscous and elastic characteristics when deformed; it resists flow and returns to shape, but its response depends on the speed of the force.",
+    "etymology": "From Latin 'viscum' (mistletoe/sticky) and Greek 'elastikos' (propulsive).",
+    "registerNote": "Technical but accessible in physics and physical therapy contexts.",
+    "example": "Human tendons are viscoelastic, meaning they are stiffer and more protective during a fast sprint than during a slow stretch.",
+    "thematicTieIn": "Both coffee pucks and human joints are viscoelastic; they react differently to a slow 'pre-infusion' than to a sudden, high-pressure impact."
+  }
+}

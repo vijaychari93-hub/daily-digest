@@ -1,15 +1,38 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-30T05:00:00+11:00",
+  "generatedAt": "2026-12-31T05:00:00+11:00",
   "timezone": "Australia/Sydney",
   "dropTimeLocal": "05:00",
-  "issueCount": 7,
+  "issueCount": 8,
   "rotationSummary": {
     "anchor": 5,
-    "bridge": 1,
+    "bridge": 2,
     "wildcard": 1
   },
   "issues": [
+    {
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T05:00:00+11:00",
+      "slug": "the-resistance-curve-pressure-and-flow",
+      "title": "The Resistance Curve: Pore Pressure & Joint Loading",
+      "subtitle": "How water moving through coffee and torque acting on a knee both rely on the physics of resistance to avoid a 'leak'.",
+      "estimatedMinutes": 7,
+      "tier": "bridge",
+      "primaryCluster": "coffee-extraction",
+      "tags": [
+        "fluid-dynamics",
+        "biomechanics",
+        "pressure-profiling",
+        "load-management"
+      ],
+      "wordOfTheDay": {
+        "word": "viscoelastic",
+        "partOfSpeech": "adjective",
+        "definition": "Describing a material that exhibits both viscous and elastic characteristics when deformed; it resists flow and returns to shape, but its response depends on the speed of the force."
+      },
+      "path": "issues/2026-12-31.json",
+      "secondaryCluster": "strength-mobility"
+    },
     {
       "date": "2026-12-30",
       "publishedAt": "2026-12-30T05:00:00+11:00",
