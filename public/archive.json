@@ -1,15 +1,37 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T05:00:00+11:00",
+  "generatedAt": "2027-01-01T05:00:00+11:00",
   "timezone": "Australia/Sydney",
   "dropTimeLocal": "05:00",
-  "issueCount": 8,
+  "issueCount": 9,
   "rotationSummary": {
-    "anchor": 5,
+    "anchor": 6,
     "bridge": 2,
     "wildcard": 1
   },
   "issues": [
+    {
+      "date": "2027-01-01",
+      "publishedAt": "2027-01-01T05:00:00+11:00",
+      "slug": "the-fulcrum-of-force-lever-arms",
+      "title": "The Fulcrum of Force: Joint Angles and Lever Arms",
+      "subtitle": "Why a tiny shift in your foot position completely rewires how a squat feels on your knees and hips.",
+      "estimatedMinutes": 6,
+      "tier": "anchor",
+      "primaryCluster": "strength-mobility",
+      "tags": [
+        "biomechanics",
+        "physics",
+        "movement",
+        "anatomy"
+      ],
+      "wordOfTheDay": {
+        "word": "fulcrum",
+        "partOfSpeech": "noun",
+        "definition": "The point on which a lever rests or is supported and about which it turns; a thing that plays a central or essential role in an activity or event."
+      },
+      "path": "issues/2027-01-01.json"
+    },
     {
       "date": "2026-12-31",
       "publishedAt": "2026-12-31T05:00:00+11:00",
