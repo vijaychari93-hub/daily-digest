@@ -1,15 +1,37 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2027-01-01T05:00:00+11:00",
+  "generatedAt": "2027-01-02T05:00:00+11:00",
   "timezone": "Australia/Sydney",
   "dropTimeLocal": "05:00",
-  "issueCount": 9,
+  "issueCount": 10,
   "rotationSummary": {
-    "anchor": 6,
+    "anchor": 7,
     "bridge": 2,
     "wildcard": 1
   },
   "issues": [
+    {
+      "date": "2027-01-02",
+      "publishedAt": "2027-01-02T05:00:00+11:00",
+      "slug": "ma-and-the-architecture-of-negative-space",
+      "title": "Ma and the Architecture of Negative Space: Framing Void in Design",
+      "subtitle": "Why an empty alcove or open room in traditional Japanese architecture instantly calms your nervous system.",
+      "estimatedMinutes": 6,
+      "tier": "anchor",
+      "primaryCluster": "japanese-architecture",
+      "tags": [
+        "architecture",
+        "design",
+        "space",
+        "culture"
+      ],
+      "wordOfTheDay": {
+        "word": "interval",
+        "partOfSpeech": "noun",
+        "definition": "An intervening time or space; a pause or break in activity or between two points."
+      },
+      "path": "issues/2027-01-02.json"
+    },
     {
       "date": "2027-01-01",
       "publishedAt": "2027-01-01T05:00:00+11:00",
